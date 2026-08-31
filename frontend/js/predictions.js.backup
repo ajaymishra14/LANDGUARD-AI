@@ -1,0 +1,308 @@
+const predictionProfiles = {
+
+    "east-sikkim": {
+        location: "East Sikkim",
+        score: 82,
+        confidence: 91,
+        status: "CRITICAL",
+        rainfall: 142,
+        moisture: 76,
+        slope: 38,
+        movement: 8.4
+    },
+
+    "west-kameng": {
+        location: "West Kameng",
+        score: 78,
+        confidence: 88,
+        status: "HIGH",
+        rainfall: 118,
+        moisture: 71,
+        slope: 41,
+        movement: 6.8
+    },
+
+    "cherrapunji": {
+        location: "Cherrapunji",
+        score: 71,
+        confidence: 86,
+        status: "HIGH",
+        rainfall: 176,
+        moisture: 74,
+        slope: 31,
+        movement: 5.9
+    },
+
+    "aizawl": {
+        location: "Aizawl",
+        score: 67,
+        confidence: 83,
+        status: "ELEVATED",
+        rainfall: 96,
+        moisture: 69,
+        slope: 34,
+        movement: 4.7
+    },
+
+    "kohima": {
+        location: "Kohima",
+        score: 61,
+        confidence: 81,
+        status: "ELEVATED",
+        rainfall: 87,
+        moisture: 63,
+        slope: 29,
+        movement: 3.9
+    }
+
+};
+
+
+let activeProfile =
+    predictionProfiles["east-sikkim"];
+
+
+function getStatusClass(status) {
+
+    return status
+        .toLowerCase();
+
+}
+
+
+function renderPrediction(profile) {
+
+    activeProfile = profile;
+
+
+    document.getElementById(
+        "predictionLocation"
+    ).textContent =
+        profile.location;
+
+
+    document.getElementById(
+        "predictionScore"
+    ).textContent =
+        profile.score;
+
+
+    document.getElementById(
+        "predictionProbability"
+    ).textContent =
+        `${profile.score}% risk probability`;
+
+
+    document.getElementById(
+        "predictionConfidence"
+    ).textContent =
+        `${profile.confidence}%`;
+
+
+    document.getElementById(
+        "confidenceBar"
+    ).style.width =
+        `${profile.confidence}%`;
+
+
+    document.getElementById(
+        "predictionStatus"
+    ).textContent =
+        profile.status;
+
+
+    document.getElementById(
+        "predictionStatus"
+    ).className =
+        `prediction-status ${getStatusClass(profile.status)}`;
+
+
+    document.querySelector(
+        ".environment-grid div:nth-child(1) strong"
+    ).innerHTML =
+        `${profile.rainfall} <small>mm</small>`;
+
+
+    document.querySelector(
+        ".environment-grid div:nth-child(2) strong"
+    ).innerHTML =
+        `${profile.moisture} <small>%</small>`;
+
+
+    document.querySelector(
+        ".environment-grid div:nth-child(3) strong"
+    ).innerHTML =
+        `${profile.slope} <small>°</small>`;
+
+
+    document.querySelector(
+        ".environment-grid div:nth-child(4) strong"
+    ).innerHTML =
+        `${profile.movement} <small>mm</small>`;
+
+
+    document.getElementById(
+        "scenarioRisk"
+    ).textContent =
+        profile.score;
+
+}
+
+
+function updateHorizon() {
+
+    const horizon =
+        document.getElementById(
+            "predictionHorizon"
+        ).value;
+
+    document.getElementById(
+        "predictionHours"
+    ).textContent =
+        `${horizon} hours`;
+
+}
+
+
+function runPrediction() {
+
+    const zone =
+        document.getElementById(
+            "predictionZone"
+        ).value;
+
+
+    const profile =
+        predictionProfiles[zone];
+
+
+    renderPrediction(profile);
+
+
+    document.getElementById(
+        "predictionUpdated"
+    ).textContent =
+        "just now";
+
+
+    document.querySelector(
+        ".forecast-label"
+    ).textContent =
+        `Forecast updated for ${profile.location}`;
+
+}
+
+
+function updateScenario() {
+
+    const rainfall =
+        Number(
+            document.getElementById(
+                "rainfallSlider"
+            ).value
+        );
+
+
+    const moisture =
+        Number(
+            document.getElementById(
+                "moistureSlider"
+            ).value
+        );
+
+
+    document.getElementById(
+        "rainfallValue"
+    ).textContent =
+        `${rainfall > 0 ? "+" : ""}${rainfall}%`;
+
+
+    document.getElementById(
+        "moistureValue"
+    ).textContent =
+        `${moisture > 0 ? "+" : ""}${moisture}%`;
+
+
+    let simulatedRisk =
+        activeProfile.score;
+
+
+    simulatedRisk +=
+        rainfall * 0.10;
+
+
+    simulatedRisk +=
+        moisture * 0.35;
+
+
+    simulatedRisk =
+        Math.max(
+            0,
+            Math.min(
+                100,
+                Math.round(simulatedRisk)
+            )
+        );
+
+
+    document.getElementById(
+        "scenarioRisk"
+    ).textContent =
+        simulatedRisk;
+
+}
+
+
+function initializePredictions() {
+
+    document.getElementById(
+        "predictionZone"
+    )?.addEventListener(
+        "change",
+        runPrediction
+    );
+
+
+    document.getElementById(
+        "predictionHorizon"
+    )?.addEventListener(
+        "change",
+        updateHorizon
+    );
+
+
+    document.getElementById(
+        "runPrediction"
+    )?.addEventListener(
+        "click",
+        runPrediction
+    );
+
+
+    document.getElementById(
+        "rainfallSlider"
+    )?.addEventListener(
+        "input",
+        updateScenario
+    );
+
+
+    document.getElementById(
+        "moistureSlider"
+    )?.addEventListener(
+        "input",
+        updateScenario
+    );
+
+
+    renderPrediction(
+        activeProfile
+    );
+
+}
+
+
+document.addEventListener(
+    "DOMContentLoaded",
+    initializePredictions
+);

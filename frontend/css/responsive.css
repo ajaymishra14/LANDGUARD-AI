@@ -1,0 +1,123 @@
+/*
+ * LANDGUARD AI
+ * RESPONSIVE NORMALIZATION
+ */
+
+/* Never allow page-level elements to create viewport overflow. */
+
+html,
+body {
+    max-width: 100%;
+    overflow-x: hidden;
+}
+
+img,
+svg,
+canvas,
+video,
+iframe {
+    max-width: 100%;
+}
+
+table {
+    max-width: 100%;
+}
+
+/* =========================================================
+   DESKTOP
+   ========================================================= */
+
+@media (min-width: 1201px) {
+
+    :root {
+        --sidebar-width: 250px;
+    }
+
+    .page-content {
+        padding: 30px;
+    }
+}
+
+/* =========================================================
+   LAPTOP
+   ========================================================= */
+
+@media (max-width: 1200px) and (min-width: 901px) {
+
+    :root {
+        --sidebar-width: 230px;
+    }
+
+    .page-content {
+        padding: 24px;
+    }
+}
+
+/* =========================================================
+   TABLET
+   ========================================================= */
+
+@media (max-width: 900px) {
+
+    :root {
+        --sidebar-width: 250px;
+        --topbar-height: 64px;
+    }
+
+    .sidebar {
+        width: var(--sidebar-width);
+    }
+
+    .main-area {
+        width: 100%;
+        margin-left: 0;
+    }
+
+    .page-content {
+        width: 100%;
+        padding: 20px;
+    }
+
+    .topbar {
+        width: 100%;
+        padding: 0 20px;
+    }
+}
+
+/* =========================================================
+   MOBILE
+   ========================================================= */
+
+@media (max-width: 700px) {
+
+    :root {
+        --topbar-height: 64px;
+    }
+
+    .page-content {
+        padding: 16px;
+    }
+
+    .topbar {
+        padding: 0 16px;
+    }
+}
+
+/* =========================================================
+   SMALL MOBILE
+   ========================================================= */
+
+@media (max-width: 480px) {
+
+    .page-content {
+        padding: 12px;
+    }
+
+    .sidebar {
+        width: min(280px, 86vw);
+    }
+
+    .topbar {
+        padding: 0 12px;
+    }
+}

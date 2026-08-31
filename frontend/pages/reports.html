@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Reports | LANDGUARD AI</title>
+
+    <link rel="stylesheet" href="../css/main.css">
+    <link rel="stylesheet" href="../css/layout.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/pages.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+</head>
+
+<body>
+<div id="app">
+
+        <main class="main-area">
+
+        <header class="topbar" id="topbar"></header>
+
+            <section class="page-content">
+
+            <header class="page-header">
+
+                <div>
+                    <span class="lg-eyebrow">SITUATION REPORTING</span>
+
+                    <h1>Intelligence Reports</h1>
+
+                    <p>Prepare structured situation reports from LANDGUARD-AI intelligence.</p>
+                </div>
+
+                <div data-api-status>
+                    CHECKING
+                </div>
+
+            </header>
+
+            
+<section class="lg-section">
+
+    <div class="lg-context">
+        <span class="lg-context-label">ACTIVE REGION</span>
+        <strong data-selected-region>All Regions</strong>
+        <span data-selected-state>Northeast India</span>
+    </div>
+
+    <div class="lg-insight-grid">
+
+        <div class="lg-insight">
+            <span>Risk</span>
+            <strong data-selected-risk>—</strong>
+        </div>
+
+        <div class="lg-insight">
+            <span>Rainfall</span>
+            <strong data-selected-rainfall>—</strong>
+        </div>
+
+        <div class="lg-insight">
+            <span>Slope</span>
+            <strong data-selected-slope>—</strong>
+        </div>
+
+    </div>
+
+</section>
+
+<section class="lg-section">
+    <div class="lg-insight">
+        <span class="lg-eyebrow">REPORT WORKFLOW</span>
+        <h3>Regional situation report</h3>
+
+        <p>
+            This reporting surface is connected to the active
+            regional context. Backend report generation and
+            export services can be attached here.
+        </p>
+
+        <div class="lg-actions">
+            <button class="lg-button"
+                data-action="prediction">
+                Prediction
+            </button>
+
+            <button class="lg-button"
+                data-action="analytics">
+                Analytics
+            </button>
+
+            <button class="lg-button"
+                data-action="warning">
+                Early Warning
+            </button>
+        </div>
+    </div>
+</section>
+
+
+        </main>
+
+    </div>
+
+    <script src="../js/core/config.js"></script>
+    <script src="../js/core/utils.js"></script>
+    <script src="../js/core/landguard-data.js"></script>
+    <script src="../js/core/app-state.js"></script>
+    <script src="../js/core/intelligence-engine.js"></script>
+    <script src="../js/core/insights-ui.js"></script>
+    <script src="../js/core/page-data.js"></script>
+    <script src="../js/core/system-health.js"></script>
+    <script src="../js/core/api.js"></script>
+    <script src="../js/core/api-status.js"></script>
+    <script src="../js/core/navigation-actions.js"></script>
+    <script src="../js/core/context-ui.js"></script>
+    <script src="../js/core/related-navigation.js"></script>
+    <script src="../js/core/missing-pages.js"></script>
+    <script src="../js/navigation.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Scenario Simulator | LANDGUARD-AI</title>
+
+    <link rel="stylesheet" href="../css/main.css">
+    <link rel="stylesheet" href="../css/layout.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/pages.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+
+    <style>
+        .simulator-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 1.2fr) minmax(320px, .8fr);
+            gap: 24px;
+        }
+
+        .simulation-card {
+            padding: 28px;
+            border: 1px solid rgba(255,255,255,.08);
+            border-radius: 18px;
+            background: rgba(255,255,255,.025);
+        }
+
+        .control {
+            margin: 24px 0;
+        }
+
+        .control-header {
+            display: flex;
+            justify-content: space-between;
+            gap: 20px;
+            margin-bottom: 10px;
+        }
+
+        .control-header strong {
+            font-variant-numeric: tabular-nums;
+        }
+
+        .control input[type="range"] {
+            width: 100%;
+        }
+
+        .risk-score {
+            font-size: 64px;
+            line-height: 1;
+            font-weight: 800;
+            margin: 18px 0;
+        }
+
+        .risk-level {
+            display: inline-flex;
+            padding: 8px 14px;
+            border-radius: 999px;
+            font-weight: 700;
+            letter-spacing: .08em;
+            font-size: 12px;
+        }
+
+        .risk-low {
+            background: rgba(52,211,153,.12);
+        }
+
+        .risk-moderate {
+            background: rgba(251,191,36,.12);
+        }
+
+        .risk-high {
+            background: rgba(251,146,60,.12);
+        }
+
+        .risk-critical {
+            background: rgba(248,113,113,.14);
+        }
+
+        .factor {
+            margin-top: 18px;
+        }
+
+        .factor-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 7px;
+            font-size: 13px;
+        }
+
+        .factor-bar {
+            height: 7px;
+            border-radius: 99px;
+            background: rgba(255,255,255,.08);
+            overflow: hidden;
+        }
+
+        .factor-bar span {
+            display: block;
+            height: 100%;
+            width: 0;
+            background: currentColor;
+            transition: width .35s ease;
+        }
+
+        .simulation-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 24px;
+        }
+
+        .scenario-note {
+            margin-top: 18px;
+            padding: 14px;
+            border-left: 3px solid currentColor;
+            background: rgba(255,255,255,.025);
+            line-height: 1.6;
+        }
+
+        @media (max-width: 900px) {
+            .simulator-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+<div id="navigation-root"></div>
+
+<div class="app-shell">
+
+    <aside class="sidebar" id="sidebar"></aside>
+
+    
+
+    <main class="main-area">
+
+        <header class="topbar" id="topbar"></header>
+
+        
+
+    <section class="page-header">
+        <span class="section-label">DECISION INTELLIGENCE</span>
+
+        <h1>Scenario Simulator</h1>
+
+        <p>
+            Model changing environmental conditions and evaluate how
+            landslide risk responds before an event occurs.
+        </p>
+    </section>
+
+    <section class="simulator-grid">
+
+        <article class="simulation-card">
+
+            <span class="section-label">SCENARIO PARAMETERS</span>
+
+            <div class="control">
+                <div class="control-header">
+                    <span>Rainfall intensity</span>
+                    <strong>
+                        <span id="rainfallValue">80</span> mm
+                    </strong>
+                </div>
+
+                <input
+                    id="rainfall"
+                    type="range"
+                    min="0"
+                    max="300"
+                    value="80"
+                >
+            </div>
+
+            <div class="control">
+                <div class="control-header">
+                    <span>Soil moisture</span>
+                    <strong>
+                        <span id="soilValue">65</span>%
+                    </strong>
+                </div>
+
+                <input
+                    id="soil"
+                    type="range"
+                    min="0"
+                    max="100"
+                    value="65"
+                >
+            </div>
+
+            <div class="control">
+                <div class="control-header">
+                    <span>Slope susceptibility</span>
+                    <strong>
+                        <span id="slopeValue">60</span>%
+                    </strong>
+                </div>
+
+                <input
+                    id="slope"
+                    type="range"
+                    min="0"
+                    max="100"
+                    value="60"
+                >
+            </div>
+
+            <div class="control">
+                <div class="control-header">
+                    <span>Historical activity</span>
+                    <strong>
+                        <span id="historyValue">40</span>%
+                    </strong>
+                </div>
+
+                <input
+                    id="history"
+                    type="range"
+                    min="0"
+                    max="100"
+                    value="40"
+                >
+            </div>
+
+            <div class="simulation-actions">
+                <button
+                    type="button"
+                    class="primary-button"
+                    id="runSimulation"
+                >
+                    Run Simulation
+                </button>
+
+                <button
+                    type="button"
+                    class="secondary-button"
+                    id="resetSimulation"
+                >
+                    Reset
+                </button>
+            </div>
+
+        </article>
+
+
+        <article class="simulation-card">
+
+            <span class="section-label">PROJECTED RISK</span>
+
+            <div
+                class="risk-score"
+                id="riskScore"
+            >
+                0
+            </div>
+
+            <span
+                class="risk-level risk-low"
+                id="riskLevel"
+            >
+                LOW
+            </span>
+
+            <div class="factor">
+
+                <div class="factor-row">
+                    <span>Rainfall contribution</span>
+                    <strong id="rainFactor">0%</strong>
+                </div>
+
+                <div class="factor-bar">
+                    <span id="rainBar"></span>
+                </div>
+
+            </div>
+
+            <div class="factor">
+
+                <div class="factor-row">
+                    <span>Soil contribution</span>
+                    <strong id="soilFactor">0%</strong>
+                </div>
+
+                <div class="factor-bar">
+                    <span id="soilBar"></span>
+                </div>
+
+            </div>
+
+            <div class="factor">
+
+                <div class="factor-row">
+                    <span>Terrain contribution</span>
+                    <strong id="slopeFactor">0%</strong>
+                </div>
+
+                <div class="factor-bar">
+                    <span id="slopeBar"></span>
+                </div>
+
+            </div>
+
+            <div class="factor">
+
+                <div class="factor-row">
+                    <span>Historical contribution</span>
+                    <strong id="historyFactor">0%</strong>
+                </div>
+
+                <div class="factor-bar">
+                    <span id="historyBar"></span>
+                </div>
+
+            </div>
+
+            <div
+                class="scenario-note"
+                id="scenarioExplanation"
+            >
+                Adjust the scenario parameters and run the simulation.
+            </div>
+
+        </article>
+
+    </section>
+
+</main>
+
+</div>
+
+<script src="../js/core/config.js"></script>
+<script src="../js/core/landguard-data.js"></script>
+<script src="../js/core/intelligence-engine.js"></script>
+<script src="../js/core/app-state.js"></script>
+<script src="../js/navigation.js"></script>
+<script src="../js/core/missing-pages.js"></script>
+
+<script src="../js/scenario-simulator.js"></script>
+
+</body>
+</html>

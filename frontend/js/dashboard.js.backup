@@ -1,0 +1,294 @@
+/*
+ * LANDGUARD-AI
+ * Dashboard — Backend Connected
+ */
+
+(function () {
+
+    "use strict";
+
+    async function loadDashboardData() {
+
+        if (
+            !window.LANDGUARD ||
+            !LANDGUARD.API
+        ) {
+            console.error(
+                "LANDGUARD API client is not loaded."
+            );
+            return;
+        }
+
+        try {
+
+            setConnectionState("connecting");
+
+            const snapshot =
+                await LANDGUARD.API.snapshot();
+
+            console.log(
+                "LANDGUARD dashboard data:",
+                snapshot
+            );
+
+            if (!snapshot) {
+                throw new Error(
+                    "Empty backend response"
+                );
+            }
+
+            updateDashboard(snapshot);
+
+            setConnectionState("online");
+
+        } catch (error) {
+
+            console.error(
+                "Dashboard backend connection failed:",
+                error
+            );
+
+            setConnectionState("offline");
+
+        }
+
+    }
+
+
+    function updateDashboard(data) {
+
+        const regions =
+            Array.isArray(data.regions)
+                ? data.regions
+                : [];
+
+        const predictions =
+            Array.isArray(data.predictions)
+                ? data.predictions
+                : [];
+
+        const alerts =
+            Array.isArray(data.alerts)
+                ? data.alerts
+                : [];
+
+        const analytics =
+            data.analytics || {};
+
+
+        /*
+         * Update common dashboard metrics.
+         */
+
+        updateNumber(
+            [
+                "[data-metric='regions']",
+                "[data-regions]",
+                ".regions-count"
+            ],
+            analytics.regions_monitored
+        );
+
+
+        updateNumber(
+            [
+                "[data-metric='high-risk']",
+                "[data-high-risk]",
+                ".high-risk-count"
+            ],
+            analytics.high_risk_regions
+        );
+
+
+        updateNumber(
+            [
+                "[data-metric='predictions']",
+                "[data-predictions]",
+                ".predictions-count"
+            ],
+            analytics.active_predictions
+        );
+
+
+        updateNumber(
+            [
+                "[data-metric='alerts']",
+                "[data-alerts]",
+                ".alerts-count"
+            ],
+            analytics.active_alerts
+        );
+
+
+        updateNumber(
+            [
+                "[data-metric='average-risk']",
+                "[data-average-risk]",
+                ".average-risk"
+            ],
+            analytics.average_risk
+        );
+
+
+        /*
+         * Update risk cards where supported.
+         */
+
+        regions.forEach((region, index) => {
+
+            const card =
+                document.querySelector(
+                    `[data-region-id="${region.id}"]`
+                );
+
+            if (!card) return;
+
+            const risk =
+                card.querySelector(
+                    "[data-risk]"
+                );
+
+            const riskLevel =
+                card.querySelector(
+                    "[data-risk-level]"
+                );
+
+            if (risk) {
+                risk.textContent =
+                    `${region.risk}%`;
+            }
+
+            if (riskLevel) {
+                riskLevel.textContent =
+                    region.risk_level;
+            }
+
+        });
+
+
+        /*
+         * Dispatch a global event so other
+         * dashboard components can consume
+         * the same backend data.
+         */
+
+        window.dispatchEvent(
+            new CustomEvent(
+                "landguard:data-loaded",
+                {
+                    detail: {
+                        regions,
+                        predictions,
+                        alerts,
+                        analytics,
+                        timestamp:
+                            data.timestamp
+                    }
+                }
+            )
+        );
+
+    }
+
+
+    function updateNumber(
+        selectors,
+        value
+    ) {
+
+        if (
+            value === undefined ||
+            value === null
+        ) {
+            return;
+        }
+
+        for (const selector of selectors) {
+
+            const elements =
+                document.querySelectorAll(
+                    selector
+                );
+
+            if (!elements.length) {
+                continue;
+            }
+
+            elements.forEach(element => {
+
+                element.textContent =
+                    value;
+
+            });
+
+            return;
+        }
+
+    }
+
+
+    function setConnectionState(
+        state
+    ) {
+
+        document.body.dataset.apiStatus =
+            state;
+
+        const indicators =
+            document.querySelectorAll(
+                "[data-api-status]"
+            );
+
+        indicators.forEach(indicator => {
+
+            indicator.dataset.apiStatus =
+                state;
+
+            indicator.textContent =
+                state === "online"
+                    ? "LIVE"
+                    : state === "connecting"
+                        ? "CONNECTING"
+                        : "OFFLINE";
+
+        });
+
+        console.log(
+            `LANDGUARD API: ${state}`
+        );
+
+    }
+
+
+    /*
+     * Expose dashboard refresh globally.
+     */
+
+    window.LANDGUARD =
+        window.LANDGUARD || {};
+
+    LANDGUARD.refreshDashboard =
+        loadDashboardData;
+
+
+    /*
+     * Wait until the DOM and API layer exist.
+     */
+
+    if (
+        document.readyState ===
+        "loading"
+    ) {
+
+        document.addEventListener(
+            "DOMContentLoaded",
+            loadDashboardData
+        );
+
+    } else {
+
+        loadDashboardData();
+
+    }
+
+})();

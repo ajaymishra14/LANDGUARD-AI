@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Historical Intelligence | LANDGUARD AI</title>
+
+    <link rel="stylesheet" href="../css/main.css">
+    <link rel="stylesheet" href="../css/layout.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/pages.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+</head>
+
+<body>
+
+<div class="app-shell">
+
+    <aside class="sidebar" id="sidebar"></aside>
+
+    <main class="main-area">
+
+        <header class="topbar" id="topbar"></header>
+
+        <section class="page-content history-page">
+
+            <!-- HEADER -->
+
+            <div class="page-header">
+
+                <div>
+                    <div class="eyebrow">
+                        HISTORICAL INTELLIGENCE
+                    </div>
+
+                    <h1 class="page-title">
+                        Landslide History
+                    </h1>
+
+                    <p class="page-description">
+                        Analyze historical landslide events,
+                        environmental patterns and regional
+                        susceptibility across the Northeast.
+                    </p>
+                </div>
+
+                <div class="history-status">
+                    DATASET ACTIVE
+                </div>
+
+            </div>
+
+
+            <!-- FILTER BAR -->
+
+            <section class="card history-filter-bar">
+
+                <div class="history-filter">
+
+                    <label>
+                        Region
+
+                        <select id="historyRegion">
+
+                            <option value="all">
+                                All Northeast
+                            </option>
+
+                            <option value="sikkim">
+                                Sikkim
+                            </option>
+
+                            <option value="arunachal">
+                                Arunachal Pradesh
+                            </option>
+
+                            <option value="meghalaya">
+                                Meghalaya
+                            </option>
+
+                            <option value="mizoram">
+                                Mizoram
+                            </option>
+
+                            <option value="manipur">
+                                Manipur
+                            </option>
+
+                            <option value="nagaland">
+                                Nagaland
+                            </option>
+
+                        </select>
+                    </label>
+
+
+                    <label>
+                        Year
+
+                        <select id="historyYear">
+
+                            <option value="all">
+                                All Years
+                            </option>
+
+                            <option value="2026">
+                                2026
+                            </option>
+
+                            <option value="2025">
+                                2025
+                            </option>
+
+                            <option value="2024">
+                                2024
+                            </option>
+
+                            <option value="2023">
+                                2023
+                            </option>
+
+                            <option value="2022">
+                                2022
+                            </option>
+
+                        </select>
+                    </label>
+
+
+                    <label>
+                        Severity
+
+                        <select id="historySeverity">
+
+                            <option value="all">
+                                All Levels
+                            </option>
+
+                            <option value="critical">
+                                Critical
+                            </option>
+
+                            <option value="high">
+                                High
+                            </option>
+
+                            <option value="moderate">
+                                Moderate
+                            </option>
+
+                        </select>
+                    </label>
+
+                    <button
+                        id="resetHistory"
+                        class="secondary-action-button">
+                        Reset
+                    </button>
+
+                </div>
+
+            </section>
+
+
+            <!-- KPI GRID -->
+
+            <section class="history-kpis">
+
+                <div class="card history-kpi">
+
+                    <span>
+                        RECORDED EVENTS
+                    </span>
+
+                    <strong id="eventCount">
+                        1,284
+                    </strong>
+
+                    <small>
+                        Indexed historical events
+                    </small>
+
+                </div>
+
+
+                <div class="card history-kpi">
+
+                    <span>
+                        HIGH IMPACT EVENTS
+                    </span>
+
+                    <strong>
+                        218
+                    </strong>
+
+                    <small>
+                        Significant historical events
+                    </small>
+
+                </div>
+
+
+                <div class="card history-kpi">
+
+                    <span>
+                        RAINFALL ASSOCIATION
+                    </span>
+
+                    <strong>
+                        74%
+                    </strong>
+
+                    <small>
+                        Events associated with elevated rainfall
+                    </small>
+
+                </div>
+
+
+                <div class="card history-kpi">
+
+                    <span>
+                        HIGH-SLOPE EVENTS
+                    </span>
+
+                    <strong>
+                        68%
+                    </strong>
+
+                    <small>
+                        Events occurring on steep terrain
+                    </small>
+
+                </div>
+
+            </section>
+
+
+            <!-- MAIN ANALYTICS -->
+
+            <section class="history-main-grid">
+
+                <!-- YEARLY EVENTS -->
+
+                <div class="card historical-chart">
+
+                    <div class="history-card-header">
+
+                        <div>
+
+                            <span class="eyebrow">
+                                TEMPORAL ANALYSIS
+                            </span>
+
+                            <h2>
+                                Events by Year
+                            </h2>
+
+                        </div>
+
+                        <span class="chart-unit">
+                            events
+                        </span>
+
+                    </div>
+
+
+                    <div class="history-bar-chart">
+
+                        <div class="history-y-axis">
+
+                            <span>300</span>
+                            <span>200</span>
+                            <span>100</span>
+                            <span>0</span>
+
+                        </div>
+
+
+                        <div class="history-bars">
+
+                            <div class="history-bar-group">
+                                <div
+                                    class="history-bar"
+                                    style="height:54%">
+                                </div>
+                                <span>2022</span>
+                            </div>
+
+                            <div class="history-bar-group">
+                                <div
+                                    class="history-bar"
+                                    style="height:62%">
+                                </div>
+                                <span>2023</span>
+                            </div>
+
+                            <div class="history-bar-group">
+                                <div
+                                    class="history-bar"
+                                    style="height:71%">
+                                </div>
+                                <span>2024</span>
+                            </div>
+
+                            <div class="history-bar-group">
+                                <div
+                                    class="history-bar"
+                                    style="height:78%">
+                                </div>
+                                <span>2025</span>
+                            </div>
+
+                            <div class="history-bar-group">
+                                <div
+                                    class="history-bar"
+                                    style="height:48%">
+                                </div>
+                                <span>2026</span>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- DRIVER ANALYSIS -->
+
+                <div class="card driver-analysis">
+
+                    <div class="history-card-header">
+
+                        <div>
+
+                            <span class="eyebrow">
+                                EVENT CORRELATION
+                            </span>
+
+                            <h2>
+                                Observed Risk Drivers
+                            </h2>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="driver-list">
+
+                        <div class="driver-row">
+
+                            <div class="driver-name">
+                                <span>
+                                    Rainfall
+                                </span>
+
+                                <strong>
+                                    74%
+                                </strong>
+                            </div>
+
+                            <div class="driver-progress">
+                                <span style="width:74%"></span>
+                            </div>
+
+                        </div>
+
+
+                        <div class="driver-row">
+
+                            <div class="driver-name">
+                                <span>
+                                    Slope
+                                </span>
+
+                                <strong>
+                                    68%
+                                </strong>
+                            </div>
+
+                            <div class="driver-progress">
+                                <span style="width:68%"></span>
+                            </div>
+
+                        </div>
+
+
+                        <div class="driver-row">
+
+                            <div class="driver-name">
+                                <span>
+                                    Soil Moisture
+                                </span>
+
+                                <strong>
+                                    63%
+                                </strong>
+                            </div>
+
+                            <div class="driver-progress">
+                                <span style="width:63%"></span>
+                            </div>
+
+                        </div>
+
+
+                        <div class="driver-row">
+
+                            <div class="driver-name">
+                                <span>
+                                    Terrain Exposure
+                                </span>
+
+                                <strong>
+                                    57%
+                                </strong>
+                            </div>
+
+                            <div class="driver-progress">
+                                <span style="width:57%"></span>
+                            </div>
+
+                        </div>
+
+
+                        <div class="driver-row">
+
+                            <div class="driver-name">
+                                <span>
+                                    Ground Movement
+                                </span>
+
+                                <strong>
+                                    41%
+                                </strong>
+                            </div>
+
+                            <div class="driver-progress">
+                                <span style="width:41%"></span>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- EVENT TABLE -->
+
+            <section class="card historical-events">
+
+                <div class="history-card-header">
+
+                    <div>
+
+                        <span class="eyebrow">
+                            EVENT DATABASE
+                        </span>
+
+                        <h2>
+                            Historical Events
+                        </h2>
+
+                    </div>
+
+                    <span
+                        id="visibleEvents"
+                        class="event-count-label">
+                        Showing 8 events
+                    </span>
+
+                </div>
+
+
+                <div class="events-table">
+
+                    <div class="event-row event-header">
+
+                        <span>ID</span>
+                        <span>Date</span>
+                        <span>Location</span>
+                        <span>State</span>
+                        <span>Severity</span>
+                        <span>Rainfall</span>
+
+                    </div>
+
+
+                    <div
+                        id="historyEventRows">
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- INTELLIGENCE INSIGHT -->
+
+            <section class="card history-insight">
+
+                <div class="insight-symbol">
+                    AI
+                </div>
+
+                <div>
+
+                    <span class="eyebrow">
+                        HISTORICAL INTELLIGENCE
+                    </span>
+
+                    <h2>
+                        Pattern detected across historical events
+                    </h2>
+
+                    <p>
+                        Historical events indicate that prolonged
+                        rainfall combined with steep terrain and
+                        elevated soil moisture is a recurring
+                        precursor to high-impact landslide activity.
+                        These patterns can be used as supporting
+                        signals for the prediction engine.
+                    </p>
+
+                </div>
+
+                <a
+                    href="predictions.html"
+                    class="primary-action-button">
+                    Open Prediction Engine →
+                </a>
+
+            </section>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+<script src="../js/navigation.js"></script>
+<script src="../js/app.js"></script>
+<script src="../js/history.js"></script>
+
+</body>
+</html>

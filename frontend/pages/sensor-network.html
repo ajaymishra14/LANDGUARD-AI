@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Sensor Network | LANDGUARD-AI</title>
+
+    <link rel="stylesheet" href="../css/main.css">
+    <link rel="stylesheet" href="../css/layout.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/pages.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+
+    <style>
+        .sensor-grid {
+            display: grid;
+            grid-template-columns: 1.2fr .8fr;
+            gap: 24px;
+        }
+
+        .sensor-card {
+            padding: 26px;
+            border: 1px solid rgba(255,255,255,.08);
+            border-radius: 18px;
+            background: rgba(255,255,255,.025);
+        }
+
+        .sensor-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        .sensor-table th,
+        .sensor-table td {
+            padding: 14px 10px;
+            text-align: left;
+            border-bottom: 1px solid rgba(255,255,255,.06);
+            font-size: 13px;
+        }
+
+        .sensor-table th {
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: .07em;
+            opacity: .6;
+        }
+
+        .sensor-status {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: .06em;
+        }
+
+        .sensor-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: currentColor;
+        }
+
+        .sensor-metrics {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 14px;
+            margin-top: 22px;
+        }
+
+        .sensor-metric {
+            padding: 18px;
+            border: 1px solid rgba(255,255,255,.07);
+            border-radius: 14px;
+        }
+
+        .sensor-metric span {
+            display: block;
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: .06em;
+            opacity: .6;
+        }
+
+        .sensor-metric strong {
+            display: block;
+            margin-top: 8px;
+            font-size: 28px;
+        }
+
+        .network-score {
+            font-size: 60px;
+            font-weight: 900;
+            margin: 18px 0 6px;
+        }
+
+        .network-status {
+            display: inline-flex;
+            padding: 7px 12px;
+            border-radius: 999px;
+            font-size: 10px;
+            font-weight: 900;
+            letter-spacing: .08em;
+        }
+
+        .normal {
+            background: rgba(52,211,153,.12);
+        }
+
+        .watch {
+            background: rgba(251,191,36,.12);
+        }
+
+        .critical {
+            background: rgba(248,113,113,.14);
+        }
+
+        .signal-list {
+            margin-top: 20px;
+        }
+
+        .signal {
+            padding: 15px;
+            margin-bottom: 10px;
+            border-radius: 12px;
+            border: 1px solid rgba(255,255,255,.07);
+        }
+
+        .signal strong {
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .signal span {
+            font-size: 12px;
+            opacity: .7;
+        }
+
+        .threshold {
+            margin-top: 24px;
+        }
+
+        .threshold-row {
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 15px;
+            padding: 13px 0;
+            border-bottom: 1px solid rgba(255,255,255,.06);
+        }
+
+        .threshold-row strong {
+            font-size: 13px;
+        }
+
+        @media (max-width: 900px) {
+            .sensor-grid,
+            .sensor-metrics {
+                grid-template-columns: 1fr;
+            }
+
+            .sensor-table {
+                display: block;
+                overflow-x: auto;
+            }
+        }
+    </style>
+</head>
+
+<body>
+<div class="app-shell">
+
+    <aside class="sidebar" id="sidebar"></aside>
+
+    
+
+    <main class="main-area">
+
+        <header class="topbar" id="topbar"></header>
+
+        
+
+    <section class="page-header">
+        <span class="section-label">FIELD SENSOR NETWORK</span>
+
+        <h1>Sensor Network Intelligence</h1>
+
+        <p>
+            Monitor distributed environmental sensors and identify
+            abnormal rainfall, soil moisture and ground-movement
+            signals contributing to landslide risk.
+        </p>
+    </section>
+
+
+    <section class="sensor-grid">
+
+        <article class="sensor-card">
+
+            <span class="section-label">LIVE SENSOR MATRIX</span>
+
+            <h2>Network Telemetry</h2>
+
+            <table class="sensor-table">
+
+                <thead>
+                    <tr>
+                        <th>Sensor</th>
+                        <th>Location</th>
+                        <th>Reading</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+
+                <tbody id="sensorTable"></tbody>
+
+            </table>
+
+        </article>
+
+
+        <article class="sensor-card">
+
+            <span class="section-label">
+                NETWORK HEALTH
+            </span>
+
+            <div class="network-score" id="networkScore">
+                0%
+            </div>
+
+            <span
+                id="networkStatus"
+                class="network-status normal"
+            >
+                INITIALIZING
+            </span>
+
+            <div class="sensor-metrics">
+
+                <div class="sensor-metric">
+                    <span>Active Sensors</span>
+                    <strong id="activeSensors">—</strong>
+                </div>
+
+                <div class="sensor-metric">
+                    <span>Alerts</span>
+                    <strong id="sensorAlerts">—</strong>
+                </div>
+
+                <div class="sensor-metric">
+                    <span>Rainfall</span>
+                    <strong id="rainfall">—</strong>
+                </div>
+
+                <div class="sensor-metric">
+                    <span>Soil Moisture</span>
+                    <strong id="soilMoisture">—</strong>
+                </div>
+
+            </div>
+
+        </article>
+
+    </section>
+
+
+    <section class="sensor-grid" style="margin-top:24px">
+
+        <article class="sensor-card">
+
+            <span class="section-label">
+                INTELLIGENCE SIGNALS
+            </span>
+
+            <h2>Detected Conditions</h2>
+
+            <div
+                class="signal-list"
+                id="signalList"
+            ></div>
+
+        </article>
+
+
+        <article class="sensor-card">
+
+            <span class="section-label">
+                SAFETY THRESHOLDS
+            </span>
+
+            <h2>Threshold Monitoring</h2>
+
+            <div
+                class="threshold"
+                id="thresholdList"
+            ></div>
+
+        </article>
+
+    </section>
+
+
+    <section class="sensor-card" style="margin-top:24px">
+
+        <span class="section-label">
+            CROSS-SYSTEM INTELLIGENCE
+        </span>
+
+        <h2>LANDGUARD Correlation</h2>
+
+        <p id="correlationText">
+            Correlating sensor telemetry with satellite,
+            terrain and environmental intelligence.
+        </p>
+
+        <div class="sensor-metrics">
+
+            <div class="sensor-metric">
+                <span>Satellite Intelligence</span>
+                <strong>CONNECTED</strong>
+            </div>
+
+            <div class="sensor-metric">
+                <span>Terrain Intelligence</span>
+                <strong>CONNECTED</strong>
+            </div>
+
+            <div class="sensor-metric">
+                <span>Risk Engine</span>
+                <strong>CONNECTED</strong>
+            </div>
+
+            <div class="sensor-metric">
+                <span>Telemetry Engine</span>
+                <strong id="telemetryStatus">ACTIVE</strong>
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+
+</div>
+
+
+<script src="../js/core/config.js"></script>
+<script src="../js/core/landguard-data.js"></script>
+<script src="../js/core/intelligence-engine.js"></script>
+<script src="../js/core/app-state.js"></script>
+<script src="../js/core/context-ui.js"></script>
+<script src="../js/core/related-navigation.js"></script>
+<script src="../js/navigation.js"></script>
+
+<script src="../js/sensor-network.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,217 @@
+const navigationItems = [
+    {
+        section: "COMMAND",
+        items: [
+            { label: "Dashboard", icon: "⌂", page: "dashboard.html" },
+            { label: "Risk Intelligence", icon: "◉", page: "risk-map.html" },
+            { label: "Regional Intelligence", icon: "◎", page: "regional-intelligence.html" },
+            { label: "Regional Intelligence", icon: "◎", page: "regional-intelligence.html" },
+            { label: "Predictions", icon: "⌁", page: "predictions.html" },
+            { label: "Alerts", icon: "!", page: "alerts.html", badge: "4" }
+        ]
+    },
+    {
+        section: "INTELLIGENCE",
+        items: [
+            { label: "Locations", icon: "⌖", page: "locations.html" },
+            { label: "Weather", icon: "☁", page: "weather.html" },
+            { label: "Terrain", icon: "◇", page: "terrain.html" },
+            { label: "Historical Analysis", icon: "◫", page: "history.html" },
+            { label: "Scenario Simulator", icon: "◎", page: "scenario-simulator.html" }
+        ]
+    },
+    {
+        section: "OPERATIONS",
+        items: [
+            { label: "Infrastructure", icon: "▣", page: "infrastructure.html" },
+            { label: "AI Insights", icon: "✦", page: "ai-insights.html" },
+            { label: "AI Copilot", icon: "◈", page: "ai-copilot.html" },
+            { label: "Risk Forecast", icon: "◒", page: "risk-forecast.html" },
+            { label: "Situation Reports", icon: "▤", page: "situation-reports.html" },
+            { label: "Response Planner", icon: "⚕", page: "response-planner.html" },
+            { label: "Evacuation Planner", icon: "⇩", page: "evacuation-planner.html" },
+            { label: "Satellite Intelligence", icon: "◉", page: "satellite-intelligence.html" },
+            { label: "Sensor Network", icon: "⌁", page: "sensor-network.html" },
+            { label: "Reports", icon: "▤", page: "reports.html" }
+        ]
+    }
+];
+
+function getCurrentPage() {
+    const current = window.location.pathname.split("/").pop();
+
+    if (!current || current === "index.html") {
+        return "dashboard.html";
+    }
+
+    return current;
+}
+
+function renderSidebar() {
+    const sidebar = document.querySelector("#sidebar");
+
+    if (!sidebar) return;
+
+    const currentPage = getCurrentPage();
+
+    sidebar.innerHTML = `
+        <div class="brand">
+            <div class="brand-mark">
+                <span>LG</span>
+            </div>
+
+            <div class="brand-info">
+                <div class="brand-name">LANDGUARD</div>
+                <div class="brand-ai">AI • INTELLIGENCE</div>
+            </div>
+        </div>
+
+        <div class="sidebar-scroll">
+            ${navigationItems.map(section => `
+                <div class="nav-section">
+                    <div class="nav-section-title">
+                        ${section.section}
+                    </div>
+
+                    <div class="nav-items">
+                        ${section.items.map(item => `
+                            <a
+                                href="${item.page}"
+                                class="nav-item ${
+                                    currentPage === item.page ? "active" : ""
+                                }"
+                            >
+                                <span class="nav-icon">${item.icon}</span>
+
+                                <span class="nav-label">
+                                    ${item.label}
+                                </span>
+
+                                ${
+                                    item.badge
+                                        ? `<span class="nav-badge">${item.badge}</span>`
+                                        : ""
+                                }
+                            </a>
+                        `).join("")}
+                    </div>
+                </div>
+            `).join("")}
+        </div>
+
+        <div class="sidebar-footer">
+            <div class="system-status">
+                <span class="status-dot live"></span>
+
+                <div>
+                    <strong>Systems Operational</strong>
+                    <span>All services online</span>
+                </div>
+            </div>
+
+            <a href="settings.html" class="settings-link">
+                ⚙
+                <span>Settings</span>
+            </a>
+        </div>
+    `;
+}
+
+function renderTopbar() {
+    const topbar = document.querySelector("#topbar");
+
+    if (!topbar) return;
+
+    topbar.innerHTML = `
+        <div class="topbar-left">
+            <button
+                class="mobile-menu-button"
+                id="mobileMenuButton"
+                aria-label="Open navigation"
+            >
+                ☰
+            </button>
+
+            <button
+                class="back-button"
+                id="pageBackButton"
+                type="button"
+                aria-label="Go back to previous page"
+            >
+                ← <span>Back</span>
+            </button>
+
+            <div>
+                <div class="system-label">
+                    DISASTER INTELLIGENCE PLATFORM
+                </div>
+
+                <div class="live-indicator">
+                    <span class="status-dot live"></span>
+                    LIVE MONITORING
+                </div>
+            </div>
+        </div>
+
+        <div class="topbar-right">
+            <button class="topbar-button" title="Search">
+                ⌕
+            </button>
+
+            <button class="topbar-button notification-button" title="Notifications">
+                ♢
+                <span class="notification-dot"></span>
+            </button>
+
+            <div class="user-profile">
+                <div class="avatar">OP</div>
+
+                <div class="user-info">
+                    <strong>Operations</strong>
+                    <span>Control Center</span>
+                </div>
+            </div>
+        </div>
+    `;
+
+    const button = document.querySelector("#mobileMenuButton");
+    const sidebar = document.querySelector("#sidebar");
+
+    button?.addEventListener("click", () => {
+        sidebar?.classList.toggle("is-open");
+    });
+
+    const backButton = document.querySelector("#pageBackButton");
+
+    if (backButton) {
+        const hasHistory =
+            window.history.length > 1 &&
+            document.referrer !== "";
+
+        backButton.style.display =
+            hasHistory ? "inline-flex" : "none";
+
+        backButton.addEventListener("click", () => {
+            if (window.history.length > 1) {
+                window.history.back();
+            }
+        });
+    }
+}
+
+function closeMobileNavigation() {
+    document.querySelector("#sidebar")?.classList.remove("is-open");
+}
+
+document.addEventListener("click", event => {
+    const navItem = event.target.closest(".nav-item");
+
+    if (navItem) {
+        closeMobileNavigation();
+    }
+});
+
+document.addEventListener("DOMContentLoaded", () => {
+    renderSidebar();
+    renderTopbar();
+});

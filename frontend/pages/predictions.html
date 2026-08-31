@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Prediction Intelligence | LANDGUARD AI</title>
+
+    <link rel="stylesheet" href="../css/main.css">
+    <link rel="stylesheet" href="../css/layout.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/pages.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+</head>
+
+<body>
+
+<div class="app-shell">
+
+    <aside class="sidebar" id="sidebar"></aside>
+
+    <main class="main-area">
+
+        <header class="topbar" id="topbar"></header>
+
+        <section class="page-content prediction-page">
+
+            <!-- HEADER -->
+
+            <div class="page-header">
+
+                <div>
+
+                    <div class="eyebrow">
+                        AI PREDICTION ENGINE
+                    </div>
+
+                    <h1 class="page-title">
+                        Landslide Prediction
+                    </h1>
+
+                    <p class="page-description">
+                        Multi-signal prediction workspace combining
+                        environmental, terrain and historical indicators.
+                    </p>
+
+                </div>
+
+                <div class="prediction-engine-status">
+
+                    <span class="status-dot live"></span>
+
+                    MODEL ONLINE
+
+                </div>
+
+            </div>
+
+
+            <!-- CONTROL BAR -->
+
+            <section class="card prediction-controls">
+
+                <div class="prediction-control">
+
+                    <label>
+                        Monitoring Zone
+
+                        <select id="predictionZone">
+
+                            <option value="east-sikkim">
+                                East Sikkim
+                            </option>
+
+                            <option value="west-kameng">
+                                West Kameng
+                            </option>
+
+                            <option value="cherrapunji">
+                                Cherrapunji
+                            </option>
+
+                            <option value="aizawl">
+                                Aizawl
+                            </option>
+
+                            <option value="kohima">
+                                Kohima
+                            </option>
+
+                        </select>
+
+                    </label>
+
+
+                    <label>
+                        Prediction Horizon
+
+                        <select id="predictionHorizon">
+
+                            <option value="6">
+                                Next 6 hours
+                            </option>
+
+                            <option value="12">
+                                Next 12 hours
+                            </option>
+
+                            <option value="24" selected>
+                                Next 24 hours
+                            </option>
+
+                            <option value="48">
+                                Next 48 hours
+                            </option>
+
+                            <option value="72">
+                                Next 72 hours
+                            </option>
+
+                        </select>
+
+                    </label>
+
+
+                    <button
+                        id="runPrediction"
+                        class="primary-action-button">
+
+                        Run Prediction →
+
+                    </button>
+
+                </div>
+
+            </section>
+
+
+            <!-- PREDICTION HERO -->
+
+            <section class="prediction-hero-grid">
+
+                <div class="card prediction-result">
+
+                    <div class="prediction-result-header">
+
+                        <div>
+
+                            <span class="eyebrow">
+                                CURRENT ASSESSMENT
+                            </span>
+
+                            <h2 id="predictionLocation">
+                                East Sikkim
+                            </h2>
+
+                        </div>
+
+                        <span
+                            id="predictionStatus"
+                            class="prediction-status critical">
+
+                            CRITICAL
+
+                        </span>
+
+                    </div>
+
+
+                    <div class="prediction-score">
+
+                        <div class="prediction-score-ring">
+
+                            <div>
+
+                                <strong id="predictionScore">
+                                    82
+                                </strong>
+
+                                <span>
+                                    / 100
+                                </span>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="prediction-summary">
+
+                            <strong id="predictionProbability">
+                                82% risk probability
+                            </strong>
+
+                            <span>
+                                prediction horizon:
+                                <b id="predictionHours">
+                                    24 hours
+                                </b>
+                            </span>
+
+                            <small>
+                                Last model update:
+                                <b id="predictionUpdated">
+                                    just now
+                                </b>
+                            </small>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="prediction-confidence">
+
+                        <div>
+
+                            <span>
+                                MODEL CONFIDENCE
+                            </span>
+
+                            <strong id="predictionConfidence">
+                                91%
+                            </strong>
+
+                        </div>
+
+                        <div class="confidence-track">
+
+                            <span
+                                id="confidenceBar"
+                                style="width:91%">
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- PREDICTION TREND -->
+
+                <div class="card prediction-trend">
+
+                    <div class="prediction-card-header">
+
+                        <div>
+
+                            <span class="eyebrow">
+                                RISK TRAJECTORY
+                            </span>
+
+                            <h2>
+                                Forecast Trend
+                            </h2>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="forecast-chart">
+
+                        <div class="forecast-grid"></div>
+
+                        <svg
+                            viewBox="0 0 500 190"
+                            preserveAspectRatio="none">
+
+                            <polyline
+                                points="
+                                0,155
+                                60,145
+                                120,135
+                                180,118
+                                240,105
+                                300,82
+                                360,68
+                                420,48
+                                500,30
+                                "
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="3"/>
+
+                        </svg>
+
+                        <div class="forecast-label">
+                            Increasing risk trajectory
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- CONTRIBUTING FACTORS -->
+
+            <section class="prediction-analysis-grid">
+
+                <div class="card contributing-factors">
+
+                    <div class="prediction-card-header">
+
+                        <div>
+
+                            <span class="eyebrow">
+                                MODEL EXPLANATION
+                            </span>
+
+                            <h2>
+                                Contributing Factors
+                            </h2>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="factor-list">
+
+                        <div class="factor">
+
+                            <div class="factor-header">
+
+                                <span>
+                                    Rainfall intensity
+                                </span>
+
+                                <strong>
+                                    91%
+                                </strong>
+
+                            </div>
+
+                            <div class="factor-bar">
+                                <span style="width:91%"></span>
+                            </div>
+
+                            <small>
+                                Strong positive contribution
+                            </small>
+
+                        </div>
+
+
+                        <div class="factor">
+
+                            <div class="factor-header">
+
+                                <span>
+                                    Soil moisture
+                                </span>
+
+                                <strong>
+                                    84%
+                                </strong>
+
+                            </div>
+
+                            <div class="factor-bar">
+                                <span style="width:84%"></span>
+                            </div>
+
+                            <small>
+                                Strong positive contribution
+                            </small>
+
+                        </div>
+
+
+                        <div class="factor">
+
+                            <div class="factor-header">
+
+                                <span>
+                                    Terrain slope
+                                </span>
+
+                                <strong>
+                                    79%
+                                </strong>
+
+                            </div>
+
+                            <div class="factor-bar">
+                                <span style="width:79%"></span>
+                            </div>
+
+                            <small>
+                                Significant contribution
+                            </small>
+
+                        </div>
+
+
+                        <div class="factor">
+
+                            <div class="factor-header">
+
+                                <span>
+                                    Historical susceptibility
+                                </span>
+
+                                <strong>
+                                    72%
+                                </strong>
+
+                            </div>
+
+                            <div class="factor-bar">
+                                <span style="width:72%"></span>
+                            </div>
+
+                            <small>
+                                Moderate-high contribution
+                            </small>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- ENVIRONMENT SNAPSHOT -->
+
+                <div class="card prediction-environment">
+
+                    <div class="prediction-card-header">
+
+                        <div>
+
+                            <span class="eyebrow">
+                                LIVE INPUT SNAPSHOT
+                            </span>
+
+                            <h2>
+                                Environmental State
+                            </h2>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="environment-grid">
+
+                        <div>
+                            <span>
+                                Rainfall
+                            </span>
+
+                            <strong>
+                                142
+                                <small>mm</small>
+                            </strong>
+
+                            <b>
+                                HIGH
+                            </b>
+                        </div>
+
+
+                        <div>
+                            <span>
+                                Soil Moisture
+                            </span>
+
+                            <strong>
+                                76
+                                <small>%</small>
+                            </strong>
+
+                            <b>
+                                ELEVATED
+                            </b>
+                        </div>
+
+
+                        <div>
+                            <span>
+                                Slope
+                            </span>
+
+                            <strong>
+                                38
+                                <small>°</small>
+                            </strong>
+
+                            <b>
+                                STEEP
+                            </b>
+                        </div>
+
+
+                        <div>
+                            <span>
+                                Ground Movement
+                            </span>
+
+                            <strong>
+                                8.4
+                                <small>mm</small>
+                            </strong>
+
+                            <b>
+                                WATCH
+                            </b>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- SCENARIO ANALYSIS -->
+
+            <section class="card scenario-analysis">
+
+                <div class="prediction-card-header">
+
+                    <div>
+
+                        <span class="eyebrow">
+                            WHAT-IF ANALYSIS
+                        </span>
+
+                        <h2>
+                            Scenario Simulation
+                        </h2>
+
+                        <p>
+                            Explore how changing environmental
+                            conditions may affect the predicted risk.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="scenario-grid">
+
+                    <div class="scenario-control">
+
+                        <label>
+                            Rainfall Change
+
+                            <input
+                                type="range"
+                                id="rainfallSlider"
+                                min="-50"
+                                max="100"
+                                value="0">
+
+                        </label>
+
+                        <strong id="rainfallValue">
+                            0%
+                        </strong>
+
+                    </div>
+
+
+                    <div class="scenario-control">
+
+                        <label>
+                            Soil Moisture Change
+
+                            <input
+                                type="range"
+                                id="moistureSlider"
+                                min="-30"
+                                max="30"
+                                value="0">
+
+                        </label>
+
+                        <strong id="moistureValue">
+                            0%
+                        </strong>
+
+                    </div>
+
+
+                    <div class="scenario-result">
+
+                        <span>
+                            SIMULATED RISK
+                        </span>
+
+                        <strong id="scenarioRisk">
+                            82
+                        </strong>
+
+                        <small>
+                            baseline 82
+                        </small>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- DECISION SUPPORT -->
+
+            <section class="card prediction-decision">
+
+                <div class="decision-icon">
+                    AI
+                </div>
+
+                <div>
+
+                    <span class="eyebrow">
+                        DECISION SUPPORT
+                    </span>
+
+                    <h2>
+                        Recommended operational response
+                    </h2>
+
+                    <p id="predictionRecommendation">
+                        Maintain elevated monitoring and prepare
+                        early-warning communication for vulnerable
+                        locations if rainfall and saturation continue
+                        increasing.
+                    </p>
+
+                </div>
+
+                <a
+                    href="alerts.html"
+                    class="primary-action-button">
+
+                    Open Warning System →
+
+                </a>
+
+            </section>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+<script src="../js/navigation.js"></script>
+<script src="../js/app.js"></script>
+<script src="../js/predictions.js"></script>
+
+</body>
+</html>

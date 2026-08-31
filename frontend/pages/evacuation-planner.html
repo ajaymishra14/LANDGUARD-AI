@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Evacuation Planner | LANDGUARD-AI</title>
+
+    <link rel="stylesheet" href="../css/main.css">
+    <link rel="stylesheet" href="../css/layout.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/pages.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+
+    <style>
+        .evac-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+        }
+
+        .evac-card {
+            padding: 26px;
+            border: 1px solid rgba(255,255,255,.08);
+            border-radius: 18px;
+            background: rgba(255,255,255,.025);
+        }
+
+        .field-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+            margin-top: 22px;
+        }
+
+        .field {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .field label {
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: .06em;
+            text-transform: uppercase;
+        }
+
+        .field input,
+        .field select {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 12px 14px;
+            border-radius: 9px;
+            border: 1px solid rgba(255,255,255,.1);
+            background: rgba(255,255,255,.035);
+            color: inherit;
+            font: inherit;
+        }
+
+        .capacity-score {
+            font-size: 56px;
+            font-weight: 800;
+            margin: 18px 0 8px;
+        }
+
+        .evac-status {
+            display: inline-flex;
+            padding: 7px 12px;
+            border-radius: 999px;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: .08em;
+        }
+
+        .good {
+            background: rgba(52,211,153,.12);
+        }
+
+        .warning {
+            background: rgba(251,191,36,.12);
+        }
+
+        .critical {
+            background: rgba(248,113,113,.14);
+        }
+
+        .metric-list {
+            margin-top: 22px;
+        }
+
+        .metric {
+            display: flex;
+            justify-content: space-between;
+            padding: 13px 0;
+            border-bottom: 1px solid rgba(255,255,255,.06);
+        }
+
+        .metric:last-child {
+            border-bottom: 0;
+        }
+
+        .route-list {
+            margin-top: 22px;
+        }
+
+        .route {
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 12px;
+            padding: 15px;
+            margin-bottom: 10px;
+            border-radius: 12px;
+            border: 1px solid rgba(255,255,255,.07);
+        }
+
+        .route strong {
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        .route span {
+            font-size: 12px;
+            opacity: .7;
+        }
+
+        .route-status {
+            align-self: center;
+            font-size: 11px;
+            font-weight: 800;
+        }
+
+        .priority {
+            margin-top: 24px;
+        }
+
+        .priority-item {
+            padding: 16px;
+            margin-bottom: 10px;
+            border-radius: 12px;
+            border: 1px solid rgba(255,255,255,.07);
+        }
+
+        .priority-item strong {
+            display: block;
+            margin-bottom: 6px;
+        }
+
+        .priority-item span {
+            font-size: 13px;
+            opacity: .75;
+        }
+
+        .actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 24px;
+        }
+
+        @media (max-width: 900px) {
+            .evac-grid,
+            .field-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+<div class="app-shell">
+
+    <aside class="sidebar" id="sidebar"></aside>
+
+    
+
+    <main class="main-area">
+
+        <header class="topbar" id="topbar"></header>
+
+        
+
+        <section class="page-header">
+            <span class="section-label">EMERGENCY OPERATIONS</span>
+
+            <h1>Evacuation Planner</h1>
+
+            <p>
+                Plan evacuation capacity, prioritize exposed populations,
+                evaluate routes and coordinate movement toward designated
+                safe zones.
+            </p>
+        </section>
+
+        <section class="evac-grid">
+
+            <article class="evac-card">
+
+                <span class="section-label">EVACUATION PARAMETERS</span>
+
+                <h2>Population & Capacity</h2>
+
+                <p>
+                    Configure the operational environment or inherit
+                    population and response information from the
+                    LANDGUARD response plan.
+                </p>
+
+                <div class="field-grid">
+
+                    <div class="field">
+                        <label for="exposedPopulation">
+                            Exposed Population
+                        </label>
+
+                        <input
+                            id="exposedPopulation"
+                            type="number"
+                            min="0"
+                            value="5000"
+                        >
+                    </div>
+
+                    <div class="field">
+                        <label for="safeZoneCount">
+                            Safe Zones
+                        </label>
+
+                        <input
+                            id="safeZoneCount"
+                            type="number"
+                            min="0"
+                            value="4"
+                        >
+                    </div>
+
+                    <div class="field">
+                        <label for="zoneCapacity">
+                            Capacity / Safe Zone
+                        </label>
+
+                        <input
+                            id="zoneCapacity"
+                            type="number"
+                            min="0"
+                            value="2500"
+                        >
+                    </div>
+
+                    <div class="field">
+                        <label for="availableVehicles">
+                            Evacuation Vehicles
+                        </label>
+
+                        <input
+                            id="availableVehicles"
+                            type="number"
+                            min="0"
+                            value="30"
+                        >
+                    </div>
+
+                    <div class="field">
+                        <label for="vehicleCapacity">
+                            People / Vehicle
+                        </label>
+
+                        <input
+                            id="vehicleCapacity"
+                            type="number"
+                            min="1"
+                            value="40"
+                        >
+                    </div>
+
+                    <div class="field">
+                        <label for="routeCondition">
+                            Primary Route
+                        </label>
+
+                        <select id="routeCondition">
+                            <option value="100">Clear</option>
+                            <option value="75" selected>Mostly Clear</option>
+                            <option value="50">Restricted</option>
+                            <option value="25">Severely Restricted</option>
+                            <option value="0">Blocked</option>
+                        </select>
+                    </div>
+
+                </div>
+
+                <div class="actions">
+
+                    <button
+                        class="primary-button"
+                        id="generateEvacuation"
+                        type="button"
+                    >
+                        Generate Evacuation Plan
+                    </button>
+
+                    <button
+                        class="secondary-button"
+                        id="resetEvacuation"
+                        type="button"
+                    >
+                        Reset
+                    </button>
+
+                </div>
+
+            </article>
+
+
+            <article class="evac-card">
+
+                <span class="section-label">
+                    EVACUATION READINESS
+                </span>
+
+                <div
+                    class="capacity-score"
+                    id="capacityScore"
+                >
+                    0%
+                </div>
+
+                <span
+                    class="evac-status warning"
+                    id="capacityStatus"
+                >
+                    ASSESSING
+                </span>
+
+                <div class="metric-list">
+
+                    <div class="metric">
+                        <span>Population covered</span>
+                        <strong id="populationCoverage">—</strong>
+                    </div>
+
+                    <div class="metric">
+                        <span>Transport capacity</span>
+                        <strong id="transportCapacity">—</strong>
+                    </div>
+
+                    <div class="metric">
+                        <span>Safe-zone capacity</span>
+                        <strong id="zoneCoverage">—</strong>
+                    </div>
+
+                    <div class="metric">
+                        <span>Route condition</span>
+                        <strong id="routeConditionMetric">—</strong>
+                    </div>
+
+                </div>
+
+            </article>
+
+        </section>
+
+
+        <section class="evac-grid priority">
+
+            <article class="evac-card">
+
+                <span class="section-label">
+                    EVACUATION PRIORITY
+                </span>
+
+                <h2>Movement Sequence</h2>
+
+                <div id="priorityList"></div>
+
+            </article>
+
+
+            <article class="evac-card">
+
+                <span class="section-label">
+                    ROUTE INTELLIGENCE
+                </span>
+
+                <h2>Recommended Corridors</h2>
+
+                <div class="route-list" id="routeList"></div>
+
+            </article>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+    <script src="../js/core/config.js"></script>
+    <script src="../js/core/landguard-data.js"></script>
+    <script src="../js/core/intelligence-engine.js"></script>
+    <script src="../js/core/app-state.js"></script>
+    <script src="../js/core/context-ui.js"></script>
+    <script src="../js/core/related-navigation.js"></script>
+    <script src="../js/navigation.js"></script>
+
+    <script src="../js/response-planner.js"></script>
+    <script src="../js/evacuation-planner.js"></script>
+
+</body>
+</html>

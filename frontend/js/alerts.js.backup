@@ -1,0 +1,118 @@
+document.addEventListener(
+    "DOMContentLoaded",
+    () => {
+
+        const filters =
+            document.querySelectorAll(
+                ".alert-filter"
+            );
+
+        const alerts =
+            document.querySelectorAll(
+                ".warning-alert"
+            );
+
+
+        filters.forEach(
+            filter => {
+
+                filter.addEventListener(
+                    "click",
+                    () => {
+
+                        filters.forEach(
+                            item =>
+                                item.classList.remove(
+                                    "active"
+                                )
+                        );
+
+                        filter.classList.add(
+                            "active"
+                        );
+
+
+                        const selected =
+                            filter.dataset.filter;
+
+
+                        alerts.forEach(
+                            alert => {
+
+                                const level =
+                                    alert.dataset.level;
+
+
+                                if (
+                                    selected === "all" ||
+                                    selected === level
+                                ) {
+
+                                    alert.style.display =
+                                        "grid";
+
+                                } else {
+
+                                    alert.style.display =
+                                        "none";
+
+                                }
+
+                            }
+                        );
+
+                    }
+                );
+
+            }
+        );
+
+
+        document
+            .querySelectorAll(
+                ".alert-action"
+            )
+            .forEach(
+                button => {
+
+                    button.addEventListener(
+                        "click",
+                        () => {
+
+                            const alert =
+                                button.closest(
+                                    ".warning-alert"
+                                );
+
+                            const location =
+                                alert.querySelector(
+                                    "h3"
+                                )?.textContent;
+
+                            window.location.href =
+                                `predictions.html?zone=${encodeURIComponent(location)}`;
+
+                        }
+                    );
+
+                }
+            );
+
+
+        document
+            .getElementById(
+                "prepareAlert"
+            )
+            ?.addEventListener(
+                "click",
+                () => {
+
+                    alert(
+                        "Alert package prepared for authorized response channels."
+                    );
+
+                }
+            );
+
+    }
+);

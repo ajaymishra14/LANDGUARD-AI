@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Early Warning | LANDGUARD AI</title>
+
+    <link rel="stylesheet" href="../css/main.css">
+    <link rel="stylesheet" href="../css/layout.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/pages.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+</head>
+
+<body>
+
+<div class="app-shell">
+
+    <aside class="sidebar" id="sidebar"></aside>
+
+    <main class="main-area">
+
+        <header class="topbar" id="topbar"></header>
+
+        <section class="page-content alerts-page">
+
+            <div class="page-header">
+
+                <div>
+
+                    <div class="eyebrow">
+                        EARLY WARNING SYSTEM
+                    </div>
+
+                    <h1 class="page-title">
+                        Alert Command Center
+                    </h1>
+
+                    <p class="page-description">
+                        Monitor, prioritize and manage risk alerts
+                        generated from LANDGUARD-AI intelligence.
+                    </p>
+
+                </div>
+
+                <div class="alert-system-status">
+                    <span class="status-dot live"></span>
+                    WARNING SYSTEM ONLINE
+                </div>
+
+            </div>
+
+
+            <!-- ALERT OVERVIEW -->
+
+            <section class="alert-overview-grid">
+
+                <div class="card alert-stat critical-stat">
+                    <span>CRITICAL</span>
+                    <strong id="criticalCount">01</strong>
+                    <small>Immediate attention</small>
+                </div>
+
+                <div class="card alert-stat high-stat">
+                    <span>HIGH</span>
+                    <strong id="highCount">03</strong>
+                    <small>Priority monitoring</small>
+                </div>
+
+                <div class="card alert-stat elevated-stat">
+                    <span>ELEVATED</span>
+                    <strong id="elevatedCount">07</strong>
+                    <small>Watch closely</small>
+                </div>
+
+                <div class="card alert-stat resolved-stat">
+                    <span>RESOLVED</span>
+                    <strong id="resolvedCount">12</strong>
+                    <small>Last 24 hours</small>
+                </div>
+
+            </section>
+
+
+            <!-- ACTIVE ALERTS -->
+
+            <section class="card active-alerts">
+
+                <div class="alert-section-header">
+
+                    <div>
+                        <span class="eyebrow">
+                            ACTIVE THREAT STREAM
+                        </span>
+
+                        <h2>
+                            Current Alerts
+                        </h2>
+                    </div>
+
+                    <div class="alert-filters">
+
+                        <button
+                            class="alert-filter active"
+                            data-filter="all">
+                            ALL
+                        </button>
+
+                        <button
+                            class="alert-filter"
+                            data-filter="critical">
+                            CRITICAL
+                        </button>
+
+                        <button
+                            class="alert-filter"
+                            data-filter="high">
+                            HIGH
+                        </button>
+
+                        <button
+                            class="alert-filter"
+                            data-filter="elevated">
+                            ELEVATED
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <div id="alertList" class="alert-list">
+
+                    <article
+                        class="warning-alert critical"
+                        data-level="critical">
+
+                        <div class="alert-severity">
+                            <span class="alert-pulse"></span>
+                            CRITICAL
+                        </div>
+
+                        <div class="alert-main">
+
+                            <div class="alert-title-row">
+
+                                <h3>
+                                    East Sikkim
+                                </h3>
+
+                                <span>
+                                    4 min ago
+                                </span>
+
+                            </div>
+
+                            <p>
+                                High landslide probability detected.
+                                Rainfall accumulation and soil saturation
+                                are simultaneously elevated.
+                            </p>
+
+                            <div class="alert-signals">
+
+                                <span>
+                                    Risk 82
+                                </span>
+
+                                <span>
+                                    Confidence 91%
+                                </span>
+
+                                <span>
+                                    Rainfall 142 mm
+                                </span>
+
+                            </div>
+
+                        </div>
+
+                        <button class="alert-action">
+                            Investigate →
+                        </button>
+
+                    </article>
+
+
+                    <article
+                        class="warning-alert high"
+                        data-level="high">
+
+                        <div class="alert-severity">
+                            HIGH
+                        </div>
+
+                        <div class="alert-main">
+
+                            <div class="alert-title-row">
+
+                                <h3>
+                                    West Kameng
+                                </h3>
+
+                                <span>
+                                    11 min ago
+                                </span>
+
+                            </div>
+
+                            <p>
+                                Terrain instability probability increasing
+                                following sustained precipitation.
+                            </p>
+
+                            <div class="alert-signals">
+
+                                <span>
+                                    Risk 78
+                                </span>
+
+                                <span>
+                                    Confidence 88%
+                                </span>
+
+                                <span>
+                                    Slope 41°
+                                </span>
+
+                            </div>
+
+                        </div>
+
+                        <button class="alert-action">
+                            Investigate →
+                        </button>
+
+                    </article>
+
+
+                    <article
+                        class="warning-alert high"
+                        data-level="high">
+
+                        <div class="alert-severity">
+                            HIGH
+                        </div>
+
+                        <div class="alert-main">
+
+                            <div class="alert-title-row">
+
+                                <h3>
+                                    Cherrapunji
+                                </h3>
+
+                                <span>
+                                    18 min ago
+                                </span>
+
+                            </div>
+
+                            <p>
+                                Rainfall anomaly exceeds regional
+                                seasonal baseline.
+                            </p>
+
+                            <div class="alert-signals">
+
+                                <span>
+                                    Risk 71
+                                </span>
+
+                                <span>
+                                    Confidence 86%
+                                </span>
+
+                                <span>
+                                    Rainfall anomaly
+                                </span>
+
+                            </div>
+
+                        </div>
+
+                        <button class="alert-action">
+                            Investigate →
+                        </button>
+
+                    </article>
+
+
+                    <article
+                        class="warning-alert elevated"
+                        data-level="elevated">
+
+                        <div class="alert-severity">
+                            ELEVATED
+                        </div>
+
+                        <div class="alert-main">
+
+                            <div class="alert-title-row">
+
+                                <h3>
+                                    Aizawl
+                                </h3>
+
+                                <span>
+                                    27 min ago
+                                </span>
+
+                            </div>
+
+                            <p>
+                                Soil moisture remains elevated.
+                                Continued monitoring recommended.
+                            </p>
+
+                            <div class="alert-signals">
+
+                                <span>
+                                    Risk 67
+                                </span>
+
+                                <span>
+                                    Confidence 83%
+                                </span>
+
+                                <span>
+                                    Moisture 69%
+                                </span>
+
+                            </div>
+
+                        </div>
+
+                        <button class="alert-action">
+                            Investigate →
+                        </button>
+
+                    </article>
+
+                </div>
+
+            </section>
+
+
+            <!-- RESPONSE WORKSPACE -->
+
+            <section class="alert-response-grid">
+
+                <div class="card response-workspace">
+
+                    <div class="alert-section-header">
+
+                        <div>
+
+                            <span class="eyebrow">
+                                RESPONSE PROTOCOL
+                            </span>
+
+                            <h2>
+                                Recommended Actions
+                            </h2>
+
+                        </div>
+
+                        <span class="protocol-status">
+                            AUTO-GENERATED
+                        </span>
+
+                    </div>
+
+
+                    <div class="response-list">
+
+                        <div class="response-item">
+
+                            <div class="response-number">
+                                01
+                            </div>
+
+                            <div>
+                                <strong>
+                                    Verify affected zone
+                                </strong>
+
+                                <p>
+                                    Review current satellite,
+                                    terrain and environmental signals.
+                                </p>
+                            </div>
+
+                            <span class="response-state">
+                                READY
+                            </span>
+
+                        </div>
+
+
+                        <div class="response-item">
+
+                            <div class="response-number">
+                                02
+                            </div>
+
+                            <div>
+                                <strong>
+                                    Notify local authorities
+                                </strong>
+
+                                <p>
+                                    Prepare an operational warning
+                                    for responsible agencies.
+                                </p>
+                            </div>
+
+                            <span class="response-state">
+                                PENDING
+                            </span>
+
+                        </div>
+
+
+                        <div class="response-item">
+
+                            <div class="response-number">
+                                03
+                            </div>
+
+                            <div>
+                                <strong>
+                                    Monitor escalation
+                                </strong>
+
+                                <p>
+                                    Increase monitoring frequency if
+                                    environmental signals intensify.
+                                </p>
+                            </div>
+
+                            <span class="response-state">
+                                ACTIVE
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- COMMUNICATION -->
+
+                <div class="card communication-panel">
+
+                    <span class="eyebrow">
+                        WARNING COMMUNICATION
+                    </span>
+
+                    <h2>
+                        Alert Distribution
+                    </h2>
+
+                    <p>
+                        Prepare warning messages for connected
+                        response channels.
+                    </p>
+
+
+                    <div class="communication-channel">
+
+                        <span>LOCAL AUTHORITY</span>
+                        <b>READY</b>
+
+                    </div>
+
+                    <div class="communication-channel">
+
+                        <span>FIELD TEAMS</span>
+                        <b>READY</b>
+
+                    </div>
+
+                    <div class="communication-channel">
+
+                        <span>PUBLIC WARNING</span>
+                        <b>STANDBY</b>
+
+                    </div>
+
+
+                    <button
+                        id="prepareAlert"
+                        class="primary-action-button">
+                        Prepare Alert →
+                    </button>
+
+                </div>
+
+            </section>
+
+
+            <!-- ALERT TIMELINE -->
+
+            <section class="card alert-timeline">
+
+                <div class="alert-section-header">
+
+                    <div>
+
+                        <span class="eyebrow">
+                            SYSTEM ACTIVITY
+                        </span>
+
+                        <h2>
+                            Alert Timeline
+                        </h2>
+
+                    </div>
+
+                </div>
+
+
+                <div class="timeline">
+
+                    <div class="timeline-item">
+
+                        <span class="timeline-dot"></span>
+
+                        <div>
+                            <strong>
+                                Critical alert generated
+                            </strong>
+
+                            <small>
+                                East Sikkim • 4 minutes ago
+                            </small>
+                        </div>
+
+                    </div>
+
+
+                    <div class="timeline-item">
+
+                        <span class="timeline-dot"></span>
+
+                        <div>
+                            <strong>
+                                Prediction confidence increased
+                            </strong>
+
+                            <small>
+                                East Sikkim • 9 minutes ago
+                            </small>
+                        </div>
+
+                    </div>
+
+
+                    <div class="timeline-item">
+
+                        <span class="timeline-dot"></span>
+
+                        <div>
+                            <strong>
+                                Environmental anomaly detected
+                            </strong>
+
+                            <small>
+                                Regional monitoring • 16 minutes ago
+                            </small>
+                        </div>
+
+                    </div>
+
+
+                    <div class="timeline-item">
+
+                        <span class="timeline-dot"></span>
+
+                        <div>
+                            <strong>
+                                Monitoring cycle completed
+                            </strong>
+
+                            <small>
+                                Northeast Region • 23 minutes ago
+                            </small>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+<script src="../js/navigation.js"></script>
+<script src="../js/app.js"></script>
+<script src="../js/alerts.js"></script>
+
+</body>
+</html>

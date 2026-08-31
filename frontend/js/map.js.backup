@@ -1,0 +1,298 @@
+const monitoringLocations = [
+    {
+        name: "East Sikkim",
+        state: "Sikkim",
+        lat: 27.3389,
+        lng: 88.6065,
+        risk: 82,
+        level: "CRITICAL",
+        rainfall: "Very High",
+        soil: "Very High",
+        slope: "High",
+        history: "High"
+    },
+    {
+        name: "West Kameng",
+        state: "Arunachal Pradesh",
+        lat: 27.264,
+        lng: 92.421,
+        risk: 78,
+        level: "HIGH",
+        rainfall: "High",
+        soil: "Elevated",
+        slope: "Very High",
+        history: "High"
+    },
+    {
+        name: "Cherrapunji",
+        state: "Meghalaya",
+        lat: 25.284,
+        lng: 91.721,
+        risk: 71,
+        level: "HIGH",
+        rainfall: "Very High",
+        soil: "Elevated",
+        slope: "High",
+        history: "Moderate"
+    },
+    {
+        name: "Aizawl",
+        state: "Mizoram",
+        lat: 23.7271,
+        lng: 92.7176,
+        risk: 67,
+        level: "HIGH",
+        rainfall: "High",
+        soil: "Elevated",
+        slope: "High",
+        history: "Moderate"
+    },
+    {
+        name: "Imphal",
+        state: "Manipur",
+        lat: 24.817,
+        lng: 93.9368,
+        risk: 63,
+        level: "HIGH",
+        rainfall: "High",
+        soil: "Moderate",
+        slope: "High",
+        history: "Moderate"
+    },
+    {
+        name: "Kohima",
+        state: "Nagaland",
+        lat: 25.6751,
+        lng: 94.1086,
+        risk: 54,
+        level: "MODERATE",
+        rainfall: "Moderate",
+        soil: "Moderate",
+        slope: "High",
+        history: "Moderate"
+    },
+    {
+        name: "Guwahati",
+        state: "Assam",
+        lat: 26.1445,
+        lng: 91.7362,
+        risk: 49,
+        level: "MODERATE",
+        rainfall: "Moderate",
+        soil: "Moderate",
+        slope: "Moderate",
+        history: "Moderate"
+    },
+    {
+        name: "Agartala",
+        state: "Tripura",
+        lat: 23.8315,
+        lng: 91.2868,
+        risk: 38,
+        level: "LOW",
+        rainfall: "Moderate",
+        soil: "Low",
+        slope: "Low",
+        history: "Low"
+    }
+];
+
+
+let riskMap;
+let markers = [];
+
+function getRiskColor(score) {
+    if (score >= 75) return "#ef4444";
+    if (score >= 60) return "#f59e0b";
+    if (score >= 45) return "#3b82f6";
+    return "#22c55e";
+}
+
+
+function createMarker(location) {
+
+    const color = getRiskColor(location.risk);
+
+    const marker = L.circleMarker(
+        [location.lat, location.lng],
+        {
+            radius: 9,
+            color: color,
+            weight: 2,
+            fillColor: color,
+            fillOpacity: 0.55
+        }
+    );
+
+    marker.bindTooltip(
+        `
+        <strong>${location.name}</strong><br>
+        ${location.state}<br>
+        Risk Index: ${location.risk}
+        `,
+        {
+            direction: "top"
+        }
+    );
+
+    marker.on("click", () => {
+        selectLocation(location);
+    });
+
+    marker.addTo(riskMap);
+
+    markers.push({
+        marker,
+        location
+    });
+}
+
+
+function selectLocation(location) {
+
+    document.getElementById("selectedLocation").textContent =
+        `${location.name}, ${location.state}`;
+
+    document.getElementById("selectedScore").textContent =
+        location.risk;
+
+    document.getElementById("selectedRisk").textContent =
+        location.level;
+
+    document.getElementById("selectedRisk").className =
+        `risk-badge ${location.risk >= 75 ? "critical" : "high"}`;
+
+    document.getElementById("selectedProgress").style.width =
+        `${location.risk}%`;
+
+    document.getElementById("factorRainfall").textContent =
+        location.rainfall;
+
+    document.getElementById("factorSoil").textContent =
+        location.soil;
+
+    document.getElementById("factorSlope").textContent =
+        location.slope;
+
+    document.getElementById("factorHistory").textContent =
+        location.history;
+
+    document.getElementById("selectedCoordinates").textContent =
+        `${location.lat.toFixed(4)}, ${location.lng.toFixed(4)}`;
+
+    document.getElementById("selectedMonitoring").textContent =
+        "Active";
+
+    document.getElementById("selectedDescription").textContent =
+        `${location.name} is currently being monitored for environmental conditions associated with landslide susceptibility.`;
+
+    riskMap.flyTo(
+        [location.lat, location.lng],
+        9,
+        {
+            duration: 0.8
+        }
+    );
+}
+
+
+function initializeMap() {
+
+    const mapElement = document.getElementById("riskMap");
+
+    if (!mapElement || typeof L === "undefined") {
+        return;
+    }
+
+    riskMap = L.map("riskMap", {
+        zoomControl: true,
+        minZoom: 5,
+        maxZoom: 12
+    }).setView([25.5, 92.5], 6);
+
+    L.tileLayer(
+        "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
+        {
+            attribution:
+                '&copy; OpenStreetMap contributors'
+        }
+    ).addTo(riskMap);
+
+    monitoringLocations.forEach(createMarker);
+
+    selectLocation(monitoringLocations[0]);
+
+    setupMapControls();
+}
+
+
+function setupMapControls() {
+
+    const search = document.getElementById("locationSearch");
+
+    search?.addEventListener("input", event => {
+
+        const query =
+            event.target.value.trim().toLowerCase();
+
+        markers.forEach(({ marker, location }) => {
+
+            const match =
+                location.name.toLowerCase().includes(query) ||
+                location.state.toLowerCase().includes(query);
+
+            if (match) {
+                marker.setStyle({
+                    opacity: 1,
+                    fillOpacity: 0.75
+                });
+            } else {
+                marker.setStyle({
+                    opacity: query ? 0.15 : 1,
+                    fillOpacity: query ? 0.08 : 0.55
+                });
+            }
+        });
+    });
+
+
+    document
+        .getElementById("riskLayerButton")
+        ?.addEventListener("click", () => {
+            setActiveLayerButton("riskLayerButton");
+        });
+
+
+    document
+        .getElementById("terrainLayerButton")
+        ?.addEventListener("click", () => {
+            setActiveLayerButton("terrainLayerButton");
+        });
+
+
+    document
+        .getElementById("rainfallLayerButton")
+        ?.addEventListener("click", () => {
+            setActiveLayerButton("rainfallLayerButton");
+        });
+}
+
+
+function setActiveLayerButton(id) {
+
+    document
+        .querySelectorAll(".map-tool")
+        .forEach(button => {
+            button.classList.remove("active");
+        });
+
+    document
+        .getElementById(id)
+        ?.classList.add("active");
+}
+
+
+document.addEventListener(
+    "DOMContentLoaded",
+    initializeMap
+);

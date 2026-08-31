@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Regional Command | LANDGUARD AI</title>
+
+    <link rel="stylesheet" href="../css/main.css">
+    <link rel="stylesheet" href="../css/layout.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/pages.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+</head>
+
+<body>
+
+<div class="app-shell">
+
+    <aside class="sidebar" id="sidebar"></aside>
+
+    <main class="main-area">
+
+        <header class="topbar" id="topbar"></header>
+
+        <section class="page-content regional-page">
+
+            <!-- HEADER -->
+
+            <div class="page-header">
+
+                <div>
+
+                    <div class="eyebrow">
+                        GEOSPATIAL INTELLIGENCE
+                    </div>
+
+                    <h1 class="page-title">
+                        Regional Command
+                    </h1>
+
+                    <p class="page-description">
+                        Geospatial monitoring of landslide
+                        susceptibility across the monitored
+                        North Eastern Region.
+                    </p>
+
+                </div>
+
+                <div class="map-system-status">
+
+                    <span class="status-dot live"></span>
+
+                    LIVE MONITORING
+
+                </div>
+
+            </div>
+
+
+            <!-- MAP COMMAND BAR -->
+
+            <section class="map-command-bar card">
+
+                <div class="map-search">
+
+                    <span class="search-icon">
+                        ⌕
+                    </span>
+
+                    <input
+                        id="zoneSearch"
+                        type="text"
+                        placeholder="Search monitoring zone..."
+                    >
+
+                </div>
+
+
+                <div class="map-controls">
+
+                    <button
+                        class="map-control active"
+                        data-layer="risk">
+
+                        Risk
+
+                    </button>
+
+                    <button
+                        class="map-control"
+                        data-layer="rainfall">
+
+                        Rainfall
+
+                    </button>
+
+                    <button
+                        class="map-control"
+                        data-layer="soil">
+
+                        Soil
+
+                    </button>
+
+                    <button
+                        class="map-control"
+                        data-layer="alerts">
+
+                        Alerts
+
+                    </button>
+
+                </div>
+
+            </section>
+
+
+            <!-- COMMAND MAP -->
+
+            <section class="regional-map-layout">
+
+
+                <!-- MAP -->
+
+                <div class="card command-map-card">
+
+                    <div class="map-toolbar">
+
+                        <div>
+
+                            <span class="eyebrow">
+                                REGIONAL OVERVIEW
+                            </span>
+
+                            <strong>
+                                NORTHEAST INDIA
+                            </strong>
+
+                        </div>
+
+                        <div class="map-zoom">
+
+                            <button id="zoomIn">
+                                +
+                            </button>
+
+                            <button id="zoomOut">
+                                −
+                            </button>
+
+                        </div>
+
+                    </div>
+
+
+                    <div
+                        class="command-map"
+                        id="commandMap">
+
+                        <div class="map-grid"></div>
+
+                        <div class="map-terrain terrain-a"></div>
+                        <div class="map-terrain terrain-b"></div>
+                        <div class="map-terrain terrain-c"></div>
+
+
+                        <!-- ZONES -->
+
+                        <button
+                            class="map-zone critical"
+                            style="left:72%;top:30%"
+                            data-zone="East Sikkim"
+                            data-risk="92"
+                            data-rainfall="168"
+                            data-soil="84">
+
+                            <span></span>
+
+                            <label>
+                                EAST SIKKIM
+                            </label>
+
+                        </button>
+
+
+                        <button
+                            class="map-zone critical"
+                            style="left:58%;top:43%"
+                            data-zone="West Kameng"
+                            data-risk="89"
+                            data-rainfall="151"
+                            data-soil="81">
+
+                            <span></span>
+
+                            <label>
+                                WEST KAMENG
+                            </label>
+
+                        </button>
+
+
+                        <button
+                            class="map-zone high"
+                            style="left:47%;top:64%"
+                            data-zone="Cherrapunji"
+                            data-risk="78"
+                            data-rainfall="143"
+                            data-soil="76">
+
+                            <span></span>
+
+                            <label>
+                                CHERRAPUNJI
+                            </label>
+
+                        </button>
+
+
+                        <button
+                            class="map-zone high"
+                            style="left:37%;top:73%"
+                            data-zone="Aizawl"
+                            data-risk="74"
+                            data-rainfall="126"
+                            data-soil="73">
+
+                            <span></span>
+
+                            <label>
+                                AIZAWL
+                            </label>
+
+                        </button>
+
+
+                        <button
+                            class="map-zone moderate"
+                            style="left:64%;top:70%"
+                            data-zone="Imphal"
+                            data-risk="57"
+                            data-rainfall="91"
+                            data-soil="64">
+
+                            <span></span>
+
+                            <label>
+                                IMPHAL
+                            </label>
+
+                        </button>
+
+
+                        <button
+                            class="map-zone low"
+                            style="left:80%;top:57%"
+                            data-zone="Gangtok"
+                            data-risk="32"
+                            data-rainfall="61"
+                            data-soil="42">
+
+                            <span></span>
+
+                            <label>
+                                GANGTOK
+                            </label>
+
+                        </button>
+
+
+                        <!-- MAP LABELS -->
+
+                        <span class="map-region-label assam">
+                            ASSAM
+                        </span>
+
+                        <span class="map-region-label arunachal">
+                            ARUNACHAL
+                        </span>
+
+                        <span class="map-region-label meghalaya">
+                            MEGHALAYA
+                        </span>
+
+                        <span class="map-region-label mizoram">
+                            MIZORAM
+                        </span>
+
+                    </div>
+
+
+                    <!-- LEGEND -->
+
+                    <div class="map-legend">
+
+                        <span>
+                            <i class="critical"></i>
+                            Critical
+                        </span>
+
+                        <span>
+                            <i class="high"></i>
+                            High
+                        </span>
+
+                        <span>
+                            <i class="moderate"></i>
+                            Moderate
+                        </span>
+
+                        <span>
+                            <i class="low"></i>
+                            Low
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <!-- SIDE PANEL -->
+
+                <aside class="card zone-intelligence">
+
+                    <div class="zone-panel-header">
+
+                        <div>
+
+                            <span class="eyebrow">
+                                ZONE INTELLIGENCE
+                            </span>
+
+                            <h2 id="selectedZone">
+                                Select a zone
+                            </h2>
+
+                        </div>
+
+                        <span
+                            id="zoneStatus"
+                            class="zone-status">
+                            READY
+                        </span>
+
+                    </div>
+
+
+                    <div class="zone-score">
+
+                        <span>
+                            RISK SCORE
+                        </span>
+
+                        <strong id="zoneRisk">
+                            —
+                        </strong>
+
+                        <small>
+                            / 100
+                        </small>
+
+                    </div>
+
+
+                    <div class="zone-metrics">
+
+                        <div>
+
+                            <span>
+                                RAINFALL
+                            </span>
+
+                            <strong id="zoneRain">
+                                —
+                            </strong>
+
+                            <small>
+                                mm
+                            </small>
+
+                        </div>
+
+
+                        <div>
+
+                            <span>
+                                SOIL MOISTURE
+                            </span>
+
+                            <strong id="zoneSoil">
+                                —
+                            </strong>
+
+                            <small>
+                                %
+                            </small>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="zone-risk-bar">
+
+                        <div>
+                            <span>
+                                Risk intensity
+                            </span>
+
+                            <b id="riskBar"></b>
+                        </div>
+
+                    </div>
+
+
+                    <div class="zone-assessment">
+
+                        <span class="eyebrow">
+                            SYSTEM ASSESSMENT
+                        </span>
+
+                        <p id="zoneAssessment">
+                            Select a monitoring zone from
+                            the regional map to inspect its
+                            current intelligence.
+                        </p>
+
+                    </div>
+
+
+                    <div class="zone-actions">
+
+                        <a
+                            href="predictions.html"
+                            class="primary-action-button">
+
+                            Open Prediction
+
+                        </a>
+
+                        <a
+                            href="early-warning.html"
+                            class="secondary-action-button">
+
+                            View Alerts
+
+                        </a>
+
+                    </div>
+
+                </aside>
+
+            </section>
+
+
+            <!-- REGIONAL STATISTICS -->
+
+            <section class="regional-stat-grid">
+
+                <div class="card regional-stat">
+
+                    <span>
+                        MONITORED ZONES
+                    </span>
+
+                    <strong>
+                        24
+                    </strong>
+
+                    <small>
+                        Across regional network
+                    </small>
+
+                </div>
+
+
+                <div class="card regional-stat">
+
+                    <span>
+                        CRITICAL ZONES
+                    </span>
+
+                    <strong>
+                        03
+                    </strong>
+
+                    <small>
+                        Immediate attention
+                    </small>
+
+                </div>
+
+
+                <div class="card regional-stat">
+
+                    <span>
+                        SENSOR NETWORK
+                    </span>
+
+                    <strong>
+                        97.8%
+                    </strong>
+
+                    <small>
+                        Operational availability
+                    </small>
+
+                </div>
+
+
+                <div class="card regional-stat">
+
+                    <span>
+                        SATELLITE COVERAGE
+                    </span>
+
+                    <strong>
+                        94.2%
+                    </strong>
+
+                    <small>
+                        Latest usable imagery
+                    </small>
+
+                </div>
+
+            </section>
+
+
+            <!-- LOCATION TABLE -->
+
+            <section class="card regional-table-card">
+
+                <div class="regional-table-header">
+
+                    <div>
+
+                        <span class="eyebrow">
+                            MONITORING NETWORK
+                        </span>
+
+                        <h2>
+                            Regional Zones
+                        </h2>
+
+                    </div>
+
+                    <a
+                        href="analytics.html"
+                        class="table-link">
+
+                        View Analytics →
+
+                    </a>
+
+                </div>
+
+
+                <div class="regional-table">
+
+                    <div class="table-row table-heading">
+
+                        <span>
+                            ZONE
+                        </span>
+
+                        <span>
+                            RISK
+                        </span>
+
+                        <span>
+                            RAINFALL
+                        </span>
+
+                        <span>
+                            SOIL
+                        </span>
+
+                        <span>
+                            STATUS
+                        </span>
+
+                    </div>
+
+
+                    <div class="table-row">
+
+                        <strong>
+                            East Sikkim
+                        </strong>
+
+                        <span>
+                            92
+                        </span>
+
+                        <span>
+                            168 mm
+                        </span>
+
+                        <span>
+                            84%
+                        </span>
+
+                        <b class="table-critical">
+                            CRITICAL
+                        </b>
+
+                    </div>
+
+
+                    <div class="table-row">
+
+                        <strong>
+                            West Kameng
+                        </strong>
+
+                        <span>
+                            89
+                        </span>
+
+                        <span>
+                            151 mm
+                        </span>
+
+                        <span>
+                            81%
+                        </span>
+
+                        <b class="table-critical">
+                            CRITICAL
+                        </b>
+
+                    </div>
+
+
+                    <div class="table-row">
+
+                        <strong>
+                            Cherrapunji
+                        </strong>
+
+                        <span>
+                            78
+                        </span>
+
+                        <span>
+                            143 mm
+                        </span>
+
+                        <span>
+                            76%
+                        </span>
+
+                        <b class="table-high">
+                            HIGH
+                        </b>
+
+                    </div>
+
+
+                    <div class="table-row">
+
+                        <strong>
+                            Aizawl
+                        </strong>
+
+                        <span>
+                            74
+                        </span>
+
+                        <span>
+                            126 mm
+                        </span>
+
+                        <span>
+                            73%
+                        </span>
+
+                        <b class="table-high">
+                            HIGH
+                        </b>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+<script src="../js/navigation.js"></script>
+<script src="../js/app.js"></script>
+<script src="../js/regional-map.js"></script>
+
+</body>
+</html>

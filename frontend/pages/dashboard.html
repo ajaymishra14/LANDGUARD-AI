@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Command Center | LANDGUARD AI</title>
+
+    <link rel="stylesheet" href="../css/main.css">
+    <link rel="stylesheet" href="../css/layout.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/pages.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+</head>
+
+<body>
+
+<div class="app-shell">
+
+    <aside class="sidebar" id="sidebar"></aside>
+
+    <main class="main-area">
+
+        <header class="topbar" id="topbar"></header>
+
+        <section class="page-content dashboard">
+
+            <!-- HEADER -->
+            <div class="page-header dashboard-header">
+
+                <div>
+                    <div class="eyebrow">
+                        NORTHEASTERN REGION • INDIA
+                    </div>
+
+                    <h1 class="page-title">
+                        Command Center
+                    </h1>
+
+                    <p class="page-description">
+                        Real-time landslide intelligence, environmental
+                        monitoring and early-warning operations.
+                    </p>
+                </div>
+
+                <div class="dashboard-time">
+                    <span class="status-dot live"></span>
+                    <div>
+                        <strong id="liveStatus">LIVE</strong>
+                        <span id="currentTime">--:--:--</span>
+                    </div>
+                </div>
+
+            </div>
+
+
+            <!-- KPI GRID -->
+            <div class="kpi-grid">
+
+                <article class="kpi-card card">
+
+                    <div class="kpi-top">
+                        <span>REGION RISK</span>
+                        <span class="kpi-icon">◉</span>
+                    </div>
+
+                    <div class="kpi-value" id="regionRisk">
+                        68
+                    </div>
+
+                    <div class="kpi-bottom">
+                        <span class="risk-high">HIGH</span>
+                        <span>Current assessment</span>
+                    </div>
+
+                </article>
+
+
+                <article class="kpi-card card">
+
+                    <div class="kpi-top">
+                        <span>ACTIVE ALERTS</span>
+                        <span class="kpi-icon">!</span>
+                    </div>
+
+                    <div class="kpi-value" id="activeAlerts">
+                        04
+                    </div>
+
+                    <div class="kpi-bottom">
+                        <span class="risk-critical">2 critical</span>
+                        <span>requiring attention</span>
+                    </div>
+
+                </article>
+
+
+                <article class="kpi-card card">
+
+                    <div class="kpi-top">
+                        <span>MONITORED LOCATIONS</span>
+                        <span class="kpi-icon">⌖</span>
+                    </div>
+
+                    <div class="kpi-value" id="locationsCount">
+                        128
+                    </div>
+
+                    <div class="kpi-bottom">
+                        <span class="positive">+12</span>
+                        <span>this monitoring cycle</span>
+                    </div>
+
+                </article>
+
+
+                <article class="kpi-card card">
+
+                    <div class="kpi-top">
+                        <span>DATA HEALTH</span>
+                        <span class="kpi-icon">◇</span>
+                    </div>
+
+                    <div class="kpi-value">
+                        97<span class="kpi-unit">%</span>
+                    </div>
+
+                    <div class="kpi-bottom">
+                        <span class="positive">Operational</span>
+                        <span>all major sources</span>
+                    </div>
+
+                </article>
+
+            </div>
+
+
+            <!-- MAIN INTELLIGENCE GRID -->
+            <div class="intelligence-grid">
+
+                <!-- REGIONAL RISK -->
+                <section class="card risk-overview">
+
+                    <div class="section-heading">
+
+                        <div>
+                            <span class="eyebrow">
+                                REGIONAL INTELLIGENCE
+                            </span>
+
+                            <h2>
+                                NER Risk Overview
+                            </h2>
+                        </div>
+
+                        <a href="risk-map.html" class="outline-button">
+                            Open Risk Map →
+                        </a>
+
+                    </div>
+
+
+                    <div class="risk-meter">
+
+                        <div class="risk-score">
+                            <span id="mainRiskScore">68</span>
+                            <small>/100</small>
+                        </div>
+
+                        <div class="risk-description">
+
+                            <strong>Elevated regional risk</strong>
+
+                            <p>
+                                Environmental conditions indicate
+                                increased landslide susceptibility across
+                                selected monitoring zones.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="risk-scale">
+
+                        <div class="scale-track">
+                            <span style="width: 68%;"></span>
+                        </div>
+
+                        <div class="scale-labels">
+                            <span>LOW</span>
+                            <span>MODERATE</span>
+                            <span>HIGH</span>
+                            <span>CRITICAL</span>
+                        </div>
+
+                    </div>
+
+
+                    <div class="regional-factors">
+
+                        <div class="factor">
+                            <span>Rainfall</span>
+                            <strong>High</strong>
+                        </div>
+
+                        <div class="factor">
+                            <span>Soil Moisture</span>
+                            <strong>Elevated</strong>
+                        </div>
+
+                        <div class="factor">
+                            <span>Terrain</span>
+                            <strong>High Susceptibility</strong>
+                        </div>
+
+                        <div class="factor">
+                            <span>Historical Activity</span>
+                            <strong>Moderate</strong>
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                <!-- ALERTS -->
+                <section class="card alerts-panel">
+
+                    <div class="section-heading">
+
+                        <div>
+                            <span class="eyebrow">
+                                EARLY WARNING
+                            </span>
+
+                            <h2>
+                                Active Alerts
+                            </h2>
+                        </div>
+
+                        <a href="alerts.html" class="text-link">
+                            View all
+                        </a>
+
+                    </div>
+
+
+                    <div class="alert-list">
+
+                        <a href="alerts.html" class="alert-item critical">
+
+                            <div class="alert-marker"></div>
+
+                            <div class="alert-content">
+                                <strong>Critical Risk</strong>
+                                <span>East Sikkim monitoring zone</span>
+                                <small>12 min ago</small>
+                            </div>
+
+                            <span class="alert-arrow">→</span>
+
+                        </a>
+
+
+                        <a href="alerts.html" class="alert-item critical">
+
+                            <div class="alert-marker"></div>
+
+                            <div class="alert-content">
+                                <strong>Critical Risk</strong>
+                                <span>West Kameng, Arunachal Pradesh</span>
+                                <small>27 min ago</small>
+                            </div>
+
+                            <span class="alert-arrow">→</span>
+
+                        </a>
+
+
+                        <a href="alerts.html" class="alert-item warning">
+
+                            <div class="alert-marker"></div>
+
+                            <div class="alert-content">
+                                <strong>High Risk</strong>
+                                <span>Cherrapunji region, Meghalaya</span>
+                                <small>41 min ago</small>
+                            </div>
+
+                            <span class="alert-arrow">→</span>
+
+                        </a>
+
+
+                        <a href="alerts.html" class="alert-item warning">
+
+                            <div class="alert-marker"></div>
+
+                            <div class="alert-content">
+                                <strong>High Risk</strong>
+                                <span>Aizawl district, Mizoram</span>
+                                <small>58 min ago</small>
+                            </div>
+
+                            <span class="alert-arrow">→</span>
+
+                        </a>
+
+                    </div>
+
+                </section>
+
+            </div>
+
+
+            <!-- STATE MONITORING -->
+            <section class="card state-monitoring">
+
+                <div class="section-heading">
+
+                    <div>
+                        <span class="eyebrow">
+                            REGIONAL COVERAGE
+                        </span>
+
+                        <h2>
+                            NER State Monitoring
+                        </h2>
+                    </div>
+
+                    <a href="locations.html" class="text-link">
+                        Explore locations →
+                    </a>
+
+                </div>
+
+
+                <div class="state-grid">
+
+                    <a href="locations.html?state=arunachal-pradesh"
+                       class="state-card">
+
+                        <div class="state-top">
+                            <span>ARUNACHAL PRADESH</span>
+                            <span class="state-status high">HIGH</span>
+                        </div>
+
+                        <strong>74</strong>
+
+                        <div class="mini-bar">
+                            <span style="width:74%;"></span>
+                        </div>
+
+                        <small>
+                            28 monitored locations
+                        </small>
+
+                    </a>
+
+
+                    <a href="locations.html?state=assam"
+                       class="state-card">
+
+                        <div class="state-top">
+                            <span>ASSAM</span>
+                            <span class="state-status moderate">MODERATE</span>
+                        </div>
+
+                        <strong>49</strong>
+
+                        <div class="mini-bar">
+                            <span style="width:49%;"></span>
+                        </div>
+
+                        <small>
+                            21 monitored locations
+                        </small>
+
+                    </a>
+
+
+                    <a href="locations.html?state=manipur"
+                       class="state-card">
+
+                        <div class="state-top">
+                            <span>MANIPUR</span>
+                            <span class="state-status high">HIGH</span>
+                        </div>
+
+                        <strong>63</strong>
+
+                        <div class="mini-bar">
+                            <span style="width:63%;"></span>
+                        </div>
+
+                        <small>
+                            17 monitored locations
+                        </small>
+
+                    </a>
+
+
+                    <a href="locations.html?state=meghalaya"
+                       class="state-card">
+
+                        <div class="state-top">
+                            <span>MEGHALAYA</span>
+                            <span class="state-status high">HIGH</span>
+                        </div>
+
+                        <strong>71</strong>
+
+                        <div class="mini-bar">
+                            <span style="width:71%;"></span>
+                        </div>
+
+                        <small>
+                            19 monitored locations
+                        </small>
+
+                    </a>
+
+
+                    <a href="locations.html?state=mizoram"
+                       class="state-card">
+
+                        <div class="state-top">
+                            <span>MIZORAM</span>
+                            <span class="state-status high">HIGH</span>
+                        </div>
+
+                        <strong>67</strong>
+
+                        <div class="mini-bar">
+                            <span style="width:67%;"></span>
+                        </div>
+
+                        <small>
+                            14 monitored locations
+                        </small>
+
+                    </a>
+
+
+                    <a href="locations.html?state=nagaland"
+                       class="state-card">
+
+                        <div class="state-top">
+                            <span>NAGALAND</span>
+                            <span class="state-status moderate">MODERATE</span>
+                        </div>
+
+                        <strong>54</strong>
+
+                        <div class="mini-bar">
+                            <span style="width:54%;"></span>
+                        </div>
+
+                        <small>
+                            11 monitored locations
+                        </small>
+
+                    </a>
+
+
+                    <a href="locations.html?state=tripura"
+                       class="state-card">
+
+                        <div class="state-top">
+                            <span>TRIPURA</span>
+                            <span class="state-status low">LOW</span>
+                        </div>
+
+                        <strong>38</strong>
+
+                        <div class="mini-bar">
+                            <span style="width:38%;"></span>
+                        </div>
+
+                        <small>
+                            8 monitored locations
+                        </small>
+
+                    </a>
+
+
+                    <a href="locations.html?state=sikkim"
+                       class="state-card">
+
+                        <div class="state-top">
+                            <span>SIKKIM</span>
+                            <span class="state-status critical">CRITICAL</span>
+                        </div>
+
+                        <strong>82</strong>
+
+                        <div class="mini-bar">
+                            <span style="width:82%;"></span>
+                        </div>
+
+                        <small>
+                            10 monitored locations
+                        </small>
+
+                    </a>
+
+                </div>
+
+            </section>
+
+
+            <!-- LOWER GRID -->
+            <div class="lower-dashboard-grid">
+
+                <section class="card environmental-panel">
+
+                    <div class="section-heading">
+
+                        <div>
+                            <span class="eyebrow">
+                                ENVIRONMENTAL SIGNALS
+                            </span>
+
+                            <h2>
+                                Current Conditions
+                            </h2>
+                        </div>
+
+                        <a href="weather.html" class="text-link">
+                            Weather →
+                        </a>
+
+                    </div>
+
+
+                    <div class="environment-grid">
+
+                        <div class="environment-item">
+                            <span>Rainfall</span>
+                            <strong>128 mm</strong>
+                            <small>24-hour accumulation</small>
+                        </div>
+
+                        <div class="environment-item">
+                            <span>Soil Moisture</span>
+                            <strong>76%</strong>
+                            <small>Regional average</small>
+                        </div>
+
+                        <div class="environment-item">
+                            <span>Temperature</span>
+                            <strong>22.4°C</strong>
+                            <small>Current average</small>
+                        </div>
+
+                        <div class="environment-item">
+                            <span>Wind</span>
+                            <strong>14 km/h</strong>
+                            <small>Regional average</small>
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                <section class="card system-panel">
+
+                    <div class="section-heading">
+
+                        <div>
+                            <span class="eyebrow">
+                                PLATFORM HEALTH
+                            </span>
+
+                            <h2>
+                                System Status
+                            </h2>
+                        </div>
+
+                    </div>
+
+
+                    <div class="system-list">
+
+                        <div class="system-row">
+                            <span>Data ingestion</span>
+                            <strong class="online">
+                                Operational
+                            </strong>
+                        </div>
+
+                        <div class="system-row">
+                            <span>Prediction engine</span>
+                            <strong class="online">
+                                Operational
+                            </strong>
+                        </div>
+
+                        <div class="system-row">
+                            <span>Alert service</span>
+                            <strong class="online">
+                                Operational
+                            </strong>
+                        </div>
+
+                        <div class="system-row">
+                            <span>Map intelligence</span>
+                            <strong class="online">
+                                Operational
+                            </strong>
+                        </div>
+
+                    </div>
+
+                </section>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+<script src="../js/navigation.js"></script>
+<script src="../js/app.js"></script>
+<script src="../js/dashboard.js"></script>
+
+</body>
+</html>

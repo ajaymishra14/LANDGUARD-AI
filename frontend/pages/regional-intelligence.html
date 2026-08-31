@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Regional Intelligence | LANDGUARD AI</title>
+
+    <link rel="stylesheet" href="../css/main.css">
+    <link rel="stylesheet" href="../css/layout.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/pages.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+</head>
+
+<body>
+
+<div class="app-shell">
+
+    <aside class="sidebar" id="sidebar"></aside>
+
+    <main class="main-area">
+
+        <header class="topbar" id="topbar"></header>
+
+        <section class="page-content regional-page">
+
+            <!-- HEADER -->
+
+            <div class="page-header">
+
+                <div>
+
+                    <div class="eyebrow">
+                        REGIONAL INTELLIGENCE
+                    </div>
+
+                    <h1 class="page-title">
+                        Northeast Risk Command
+                    </h1>
+
+                    <p class="page-description">
+                        Unified view of landslide susceptibility,
+                        environmental conditions, historical patterns
+                        and active warnings across the Northeast Region.
+                    </p>
+
+                </div>
+
+                <div class="command-status">
+
+                    <span class="status-dot live"></span>
+
+                    INTELLIGENCE ONLINE
+
+                </div>
+
+            </div>
+
+
+            <!-- GLOBAL STATUS -->
+
+            <section class="card regional-status">
+
+                <div class="regional-status-main">
+
+                    <span class="eyebrow">
+                        CURRENT REGIONAL CONDITION
+                    </span>
+
+                    <div class="regional-condition">
+
+                        <span class="condition-indicator"></span>
+
+                        <strong>
+                            Elevated
+                        </strong>
+
+                        <span>
+                            environmental risk conditions
+                            detected across multiple zones
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <div class="regional-status-metrics">
+
+                    <div>
+                        <span>
+                            MONITORED ZONES
+                        </span>
+                        <strong>42</strong>
+                    </div>
+
+                    <div>
+                        <span>
+                            ELEVATED
+                        </span>
+                        <strong>11</strong>
+                    </div>
+
+                    <div>
+                        <span>
+                            HIGH
+                        </span>
+                        <strong>04</strong>
+                    </div>
+
+                    <div>
+                        <span>
+                            CRITICAL
+                        </span>
+                        <strong>01</strong>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- REGIONAL GRID -->
+
+            <section class="regional-main-grid">
+
+                <!-- RISK MATRIX -->
+
+                <div class="card regional-map-card">
+
+                    <div class="regional-card-header">
+
+                        <div>
+
+                            <span class="eyebrow">
+                                REGIONAL RISK MATRIX
+                            </span>
+
+                            <h2>
+                                High-Risk Zones
+                            </h2>
+
+                        </div>
+
+                        <a
+                            href="risk-map.html"
+                            class="text-link">
+                            Open Full Map →
+                        </a>
+
+                    </div>
+
+
+                    <div class="risk-matrix">
+
+                        <div class="matrix-row matrix-head">
+
+                            <span>ZONE</span>
+                            <span>RISK</span>
+                            <span>CONF.</span>
+                            <span>PRIMARY DRIVER</span>
+                            <span>STATUS</span>
+
+                        </div>
+
+
+                        <div class="matrix-row">
+
+                            <span>
+                                East Sikkim
+                            </span>
+
+                            <strong class="risk-critical">
+                                82
+                            </strong>
+
+                            <span>
+                                91%
+                            </span>
+
+                            <span>
+                                Rainfall + saturation
+                            </span>
+
+                            <b class="zone-critical">
+                                CRITICAL
+                            </b>
+
+                        </div>
+
+
+                        <div class="matrix-row">
+
+                            <span>
+                                West Kameng
+                            </span>
+
+                            <strong class="risk-high">
+                                78
+                            </strong>
+
+                            <span>
+                                88%
+                            </span>
+
+                            <span>
+                                Rainfall + slope
+                            </span>
+
+                            <b class="zone-high">
+                                HIGH
+                            </b>
+
+                        </div>
+
+
+                        <div class="matrix-row">
+
+                            <span>
+                                Cherrapunji
+                            </span>
+
+                            <strong class="risk-high">
+                                71
+                            </strong>
+
+                            <span>
+                                86%
+                            </span>
+
+                            <span>
+                                Rainfall
+                            </span>
+
+                            <b class="zone-high">
+                                HIGH
+                            </b>
+
+                        </div>
+
+
+                        <div class="matrix-row">
+
+                            <span>
+                                Aizawl
+                            </span>
+
+                            <strong class="risk-elevated">
+                                67
+                            </strong>
+
+                            <span>
+                                83%
+                            </span>
+
+                            <span>
+                                Soil moisture
+                            </span>
+
+                            <b class="zone-elevated">
+                                ELEVATED
+                            </b>
+
+                        </div>
+
+
+                        <div class="matrix-row">
+
+                            <span>
+                                Kohima
+                            </span>
+
+                            <strong class="risk-elevated">
+                                61
+                            </strong>
+
+                            <span>
+                                81%
+                            </span>
+
+                            <span>
+                                Terrain
+                            </span>
+
+                            <b class="zone-elevated">
+                                ELEVATED
+                            </b>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- REGIONAL SCORE -->
+
+                <div class="card regional-score-card">
+
+                    <span class="eyebrow">
+                        REGIONAL RISK SCORE
+                    </span>
+
+                    <div class="regional-score">
+
+                        <div class="score-ring">
+
+                            <div>
+
+                                <strong>
+                                    72
+                                </strong>
+
+                                <span>
+                                    / 100
+                                </span>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="score-label">
+                        ELEVATED RISK
+                    </div>
+
+                    <p>
+                        Combined assessment from environmental,
+                        terrain, historical and predictive signals.
+                    </p>
+
+
+                    <div class="score-breakdown">
+
+                        <div>
+                            <span>
+                                Environment
+                            </span>
+
+                            <strong>
+                                78
+                            </strong>
+                        </div>
+
+                        <div>
+                            <span>
+                                Terrain
+                            </span>
+
+                            <strong>
+                                74
+                            </strong>
+                        </div>
+
+                        <div>
+                            <span>
+                                Historical
+                            </span>
+
+                            <strong>
+                                69
+                            </strong>
+                        </div>
+
+                        <div>
+                            <span>
+                                Prediction
+                            </span>
+
+                            <strong>
+                                76
+                            </strong>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- SIGNAL INTELLIGENCE -->
+
+            <section class="regional-signal-grid">
+
+                <div class="card signal-card">
+
+                    <div class="regional-card-header">
+
+                        <div>
+
+                            <span class="eyebrow">
+                                ENVIRONMENTAL SIGNAL
+                            </span>
+
+                            <h2>
+                                Rainfall Pressure
+                            </h2>
+
+                        </div>
+
+                        <span class="signal-value">
+                            HIGH
+                        </span>
+
+                    </div>
+
+
+                    <div class="signal-visual">
+
+                        <div class="signal-bars">
+
+                            <span style="height:25%"></span>
+                            <span style="height:31%"></span>
+                            <span style="height:40%"></span>
+                            <span style="height:49%"></span>
+                            <span style="height:55%"></span>
+                            <span style="height:71%"></span>
+                            <span style="height:84%"></span>
+                            <span style="height:91%"></span>
+
+                        </div>
+
+                    </div>
+
+                    <p>
+                        Regional rainfall is above the historical
+                        baseline in several monitored zones.
+                    </p>
+
+                </div>
+
+
+                <div class="card signal-card">
+
+                    <div class="regional-card-header">
+
+                        <div>
+
+                            <span class="eyebrow">
+                                SUBSURFACE SIGNAL
+                            </span>
+
+                            <h2>
+                                Soil Saturation
+                            </h2>
+
+                        </div>
+
+                        <span class="signal-value">
+                            ELEVATED
+                        </span>
+
+                    </div>
+
+
+                    <div class="saturation-meter">
+
+                        <div
+                            class="saturation-fill"
+                            style="width:76%">
+                        </div>
+
+                    </div>
+
+                    <div class="saturation-labels">
+
+                        <span>
+                            0%
+                        </span>
+
+                        <strong>
+                            76%
+                        </strong>
+
+                        <span>
+                            100%
+                        </span>
+
+                    </div>
+
+                    <p>
+                        Multiple zones show elevated soil moisture,
+                        increasing slope instability potential.
+                    </p>
+
+                </div>
+
+
+                <div class="card signal-card">
+
+                    <div class="regional-card-header">
+
+                        <div>
+
+                            <span class="eyebrow">
+                                HISTORICAL SIGNAL
+                            </span>
+
+                            <h2>
+                                Seasonal Pattern
+                            </h2>
+
+                        </div>
+
+                        <span class="signal-value">
+                            ACTIVE
+                        </span>
+
+                    </div>
+
+
+                    <div class="seasonal-pattern">
+
+                        <div class="season active">
+                            <span>JUN</span>
+                            <b>62</b>
+                        </div>
+
+                        <div class="season active">
+                            <span>JUL</span>
+                            <b>79</b>
+                        </div>
+
+                        <div class="season active">
+                            <span>AUG</span>
+                            <b>84</b>
+                        </div>
+
+                        <div class="season">
+                            <span>SEP</span>
+                            <b>51</b>
+                        </div>
+
+                    </div>
+
+                    <p>
+                        Current conditions overlap with historically
+                        elevated landslide activity periods.
+                    </p>
+
+                </div>
+
+            </section>
+
+
+            <!-- PRIORITY QUEUE -->
+
+            <section class="card regional-priority">
+
+                <div class="regional-card-header">
+
+                    <div>
+
+                        <span class="eyebrow">
+                            DECISION SUPPORT
+                        </span>
+
+                        <h2>
+                            Priority Attention Queue
+                        </h2>
+
+                    </div>
+
+                    <a
+                        href="alerts.html"
+                        class="text-link">
+                        Open Alerts →
+                    </a>
+
+                </div>
+
+
+                <div class="priority-list">
+
+                    <div class="priority-row">
+
+                        <span class="priority-rank">
+                            01
+                        </span>
+
+                        <div>
+                            <strong>
+                                East Sikkim
+                            </strong>
+
+                            <small>
+                                Critical risk • rainfall + soil saturation
+                            </small>
+                        </div>
+
+                        <b class="zone-critical">
+                            IMMEDIATE
+                        </b>
+
+                    </div>
+
+
+                    <div class="priority-row">
+
+                        <span class="priority-rank">
+                            02
+                        </span>
+
+                        <div>
+                            <strong>
+                                West Kameng
+                            </strong>
+
+                            <small>
+                                High risk • precipitation + steep terrain
+                            </small>
+                        </div>
+
+                        <b class="zone-high">
+                            HIGH
+                        </b>
+
+                    </div>
+
+
+                    <div class="priority-row">
+
+                        <span class="priority-rank">
+                            03
+                        </span>
+
+                        <div>
+                            <strong>
+                                Cherrapunji
+                            </strong>
+
+                            <small>
+                                High rainfall accumulation
+                            </small>
+                        </div>
+
+                        <b class="zone-high">
+                            HIGH
+                        </b>
+
+                    </div>
+
+
+                    <div class="priority-row">
+
+                        <span class="priority-rank">
+                            04
+                        </span>
+
+                        <div>
+                            <strong>
+                                Aizawl
+                            </strong>
+
+                            <small>
+                                Elevated soil moisture
+                            </small>
+                        </div>
+
+                        <b class="zone-elevated">
+                            MONITOR
+                        </b>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- SYSTEM CONFIDENCE -->
+
+            <section class="card intelligence-confidence">
+
+                <div>
+
+                    <span class="eyebrow">
+                        MODEL INTELLIGENCE
+                    </span>
+
+                    <h2>
+                        Regional Assessment Confidence
+                    </h2>
+
+                    <p>
+                        Confidence represents agreement between
+                        available environmental, terrain, historical
+                        and predictive signals.
+                    </p>
+
+                </div>
+
+
+                <div class="confidence-meter">
+
+                    <strong>
+                        88%
+                    </strong>
+
+                    <div class="confidence-track">
+
+                        <span
+                            style="width:88%">
+                        </span>
+
+                    </div>
+
+                    <small>
+                        HIGH CONFIDENCE
+                    </small>
+
+                </div>
+
+
+                <a
+                    href="predictions.html"
+                    class="primary-action-button">
+                    Inspect Prediction Intelligence →
+                </a>
+
+            </section>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+<script src="../js/navigation.js"></script>
+<script src="../js/app.js"></script>
+<script src="../js/regional-intelligence.js"></script>
+
+</body>
+</html>

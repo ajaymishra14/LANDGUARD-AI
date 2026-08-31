@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Historical Intelligence | LANDGUARD AI</title>
+
+    <link rel="stylesheet" href="../css/main.css">
+    <link rel="stylesheet" href="../css/layout.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/pages.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+</head>
+
+<body>
+
+<div class="app-shell">
+
+    <aside class="sidebar" id="sidebar"></aside>
+
+    <main class="main-area">
+
+        <header class="topbar" id="topbar"></header>
+
+        <section class="page-content historical-page">
+
+            <!-- HEADER -->
+
+            <div class="page-header">
+
+                <div>
+
+                    <div class="eyebrow">
+                        HISTORICAL INTELLIGENCE
+                    </div>
+
+                    <h1 class="page-title">
+                        Landslide History
+                    </h1>
+
+                    <p class="page-description">
+                        Explore historical landslide events,
+                        environmental patterns and regional
+                        susceptibility signals.
+                    </p>
+
+                </div>
+
+                <div class="history-status">
+                    <span class="status-dot live"></span>
+                    HISTORICAL DATABASE
+                </div>
+
+            </div>
+
+
+            <!-- SUMMARY -->
+
+            <section class="history-summary-grid">
+
+                <div class="card history-stat">
+
+                    <span>
+                        RECORDED EVENTS
+                    </span>
+
+                    <strong id="eventCount">
+                        1,284
+                    </strong>
+
+                    <small>
+                        Across monitored regions
+                    </small>
+
+                </div>
+
+
+                <div class="card history-stat">
+
+                    <span>
+                        HIGH-IMPACT EVENTS
+                    </span>
+
+                    <strong>
+                        318
+                    </strong>
+
+                    <small>
+                        Significant historical events
+                    </small>
+
+                </div>
+
+
+                <div class="card history-stat">
+
+                    <span>
+                        DATA COVERAGE
+                    </span>
+
+                    <strong>
+                        87%
+                    </strong>
+
+                    <small>
+                        Historical record confidence
+                    </small>
+
+                </div>
+
+
+                <div class="card history-stat">
+
+                    <span>
+                        PEAK YEAR
+                    </span>
+
+                    <strong>
+                        2022
+                    </strong>
+
+                    <small>
+                        Highest recorded activity
+                    </small>
+
+                </div>
+
+            </section>
+
+
+            <!-- FILTER -->
+
+            <section class="card history-filter-card">
+
+                <div class="history-filter">
+
+                    <label>
+
+                        Region
+
+                        <select id="historyRegion">
+
+                            <option value="all">
+                                All Northeast
+                            </option>
+
+                            <option value="sikkim">
+                                Sikkim
+                            </option>
+
+                            <option value="arunachal">
+                                Arunachal Pradesh
+                            </option>
+
+                            <option value="meghalaya">
+                                Meghalaya
+                            </option>
+
+                            <option value="mizoram">
+                                Mizoram
+                            </option>
+
+                            <option value="nagaland">
+                                Nagaland
+                            </option>
+
+                        </select>
+
+                    </label>
+
+
+                    <label>
+
+                        Event Severity
+
+                        <select id="historySeverity">
+
+                            <option value="all">
+                                All Events
+                            </option>
+
+                            <option value="critical">
+                                Critical
+                            </option>
+
+                            <option value="high">
+                                High
+                            </option>
+
+                            <option value="moderate">
+                                Moderate
+                            </option>
+
+                        </select>
+
+                    </label>
+
+
+                    <label>
+
+                        Period
+
+                        <select id="historyPeriod">
+
+                            <option value="all">
+                                All Years
+                            </option>
+
+                            <option value="2025">
+                                2025
+                            </option>
+
+                            <option value="2024">
+                                2024
+                            </option>
+
+                            <option value="2023">
+                                2023
+                            </option>
+
+                            <option value="2022">
+                                2022
+                            </option>
+
+                        </select>
+
+                    </label>
+
+
+                    <button
+                        id="applyHistoryFilter"
+                        class="secondary-action-button">
+
+                        Apply Filters
+
+                    </button>
+
+                </div>
+
+            </section>
+
+
+            <!-- MAIN ANALYTICS -->
+
+            <section class="history-main-grid">
+
+                <!-- ACTIVITY -->
+
+                <div class="card history-activity">
+
+                    <div class="history-card-header">
+
+                        <div>
+
+                            <span class="eyebrow">
+                                EVENT ACTIVITY
+                            </span>
+
+                            <h2>
+                                Historical Frequency
+                            </h2>
+
+                        </div>
+
+                        <span>
+                            2018 — 2025
+                        </span>
+
+                    </div>
+
+
+                    <div class="history-chart">
+
+                        <div class="history-axis">
+
+                            <span>250</span>
+                            <span>200</span>
+                            <span>150</span>
+                            <span>100</span>
+                            <span>50</span>
+                            <span>0</span>
+
+                        </div>
+
+
+                        <div class="history-bars">
+
+                            <div>
+                                <b style="height:42%"></b>
+                                <small>18</small>
+                            </div>
+
+                            <div>
+                                <b style="height:48%"></b>
+                                <small>19</small>
+                            </div>
+
+                            <div>
+                                <b style="height:55%"></b>
+                                <small>20</small>
+                            </div>
+
+                            <div>
+                                <b style="height:64%"></b>
+                                <small>21</small>
+                            </div>
+
+                            <div>
+                                <b style="height:89%"></b>
+                                <small>22</small>
+                            </div>
+
+                            <div>
+                                <b style="height:73%"></b>
+                                <small>23</small>
+                            </div>
+
+                            <div>
+                                <b style="height:61%"></b>
+                                <small>24</small>
+                            </div>
+
+                            <div>
+                                <b style="height:49%"></b>
+                                <small>25</small>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="history-insight">
+
+                        <span class="insight-dot"></span>
+
+                        Historical activity peaked in 2022,
+                        followed by a gradual decline.
+
+                    </div>
+
+                </div>
+
+
+                <!-- REGIONAL DISTRIBUTION -->
+
+                <div class="card regional-history">
+
+                    <div class="history-card-header">
+
+                        <div>
+
+                            <span class="eyebrow">
+                                REGIONAL DISTRIBUTION
+                            </span>
+
+                            <h2>
+                                Event Concentration
+                            </h2>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="region-bars">
+
+                        <div class="region-row">
+
+                            <div>
+
+                                <strong>
+                                    Sikkim
+                                </strong>
+
+                                <small>
+                                    31%
+                                </small>
+
+                            </div>
+
+                            <span>
+                                <b style="width:82%"></b>
+                            </span>
+
+                        </div>
+
+
+                        <div class="region-row">
+
+                            <div>
+
+                                <strong>
+                                    Arunachal
+                                </strong>
+
+                                <small>
+                                    26%
+                                </small>
+
+                            </div>
+
+                            <span>
+                                <b style="width:69%"></b>
+                            </span>
+
+                        </div>
+
+
+                        <div class="region-row">
+
+                            <div>
+
+                                <strong>
+                                    Meghalaya
+                                </strong>
+
+                                <small>
+                                    18%
+                                </small>
+
+                            </div>
+
+                            <span>
+                                <b style="width:51%"></b>
+                            </span>
+
+                        </div>
+
+
+                        <div class="region-row">
+
+                            <div>
+
+                                <strong>
+                                    Mizoram
+                                </strong>
+
+                                <small>
+                                    14%
+                                </small>
+
+                            </div>
+
+                            <span>
+                                <b style="width:39%"></b>
+                            </span>
+
+                        </div>
+
+
+                        <div class="region-row">
+
+                            <div>
+
+                                <strong>
+                                    Nagaland
+                                </strong>
+
+                                <small>
+                                    11%
+                                </small>
+
+                            </div>
+
+                            <span>
+                                <b style="width:30%"></b>
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- EVENT EXPLORER -->
+
+            <section class="card event-explorer">
+
+                <div class="history-card-header">
+
+                    <div>
+
+                        <span class="eyebrow">
+                            EVENT EXPLORER
+                        </span>
+
+                        <h2>
+                            Historical Events
+                        </h2>
+
+                    </div>
+
+                    <span id="visibleEvents">
+                        SHOWING 05 EVENTS
+                    </span>
+
+                </div>
+
+
+                <div class="event-table-wrapper">
+
+                    <table class="event-table">
+
+                        <thead>
+
+                            <tr>
+
+                                <th>EVENT</th>
+                                <th>REGION</th>
+                                <th>DATE</th>
+                                <th>SEVERITY</th>
+                                <th>RAINFALL</th>
+                                <th>STATUS</th>
+
+                            </tr>
+
+                        </thead>
+
+
+                        <tbody id="historyTable">
+
+                            <tr
+                                data-region="sikkim"
+                                data-severity="critical"
+                                data-year="2024">
+
+                                <td>
+                                    East Sikkim Event
+                                </td>
+
+                                <td>
+                                    Sikkim
+                                </td>
+
+                                <td>
+                                    Aug 2024
+                                </td>
+
+                                <td>
+                                    <span class="severity critical">
+                                        CRITICAL
+                                    </span>
+                                </td>
+
+                                <td>
+                                    168 mm
+                                </td>
+
+                                <td>
+                                    Recorded
+                                </td>
+
+                            </tr>
+
+
+                            <tr
+                                data-region="arunachal"
+                                data-severity="high"
+                                data-year="2024">
+
+                                <td>
+                                    West Kameng Event
+                                </td>
+
+                                <td>
+                                    Arunachal
+                                </td>
+
+                                <td>
+                                    Jul 2024
+                                </td>
+
+                                <td>
+                                    <span class="severity high">
+                                        HIGH
+                                    </span>
+                                </td>
+
+                                <td>
+                                    142 mm
+                                </td>
+
+                                <td>
+                                    Recorded
+                                </td>
+
+                            </tr>
+
+
+                            <tr
+                                data-region="meghalaya"
+                                data-severity="high"
+                                data-year="2023">
+
+                                <td>
+                                    Cherrapunji Event
+                                </td>
+
+                                <td>
+                                    Meghalaya
+                                </td>
+
+                                <td>
+                                    Jun 2023
+                                </td>
+
+                                <td>
+                                    <span class="severity high">
+                                        HIGH
+                                    </span>
+                                </td>
+
+                                <td>
+                                    187 mm
+                                </td>
+
+                                <td>
+                                    Recorded
+                                </td>
+
+                            </tr>
+
+
+                            <tr
+                                data-region="mizoram"
+                                data-severity="moderate"
+                                data-year="2022">
+
+                                <td>
+                                    Aizawl Event
+                                </td>
+
+                                <td>
+                                    Mizoram
+                                </td>
+
+                                <td>
+                                    Sep 2022
+                                </td>
+
+                                <td>
+                                    <span class="severity moderate">
+                                        MODERATE
+                                    </span>
+                                </td>
+
+                                <td>
+                                    96 mm
+                                </td>
+
+                                <td>
+                                    Recorded
+                                </td>
+
+                            </tr>
+
+
+                            <tr
+                                data-region="nagaland"
+                                data-severity="critical"
+                                data-year="2022">
+
+                                <td>
+                                    Kohima Event
+                                </td>
+
+                                <td>
+                                    Nagaland
+                                </td>
+
+                                <td>
+                                    Jul 2022
+                                </td>
+
+                                <td>
+                                    <span class="severity critical">
+                                        CRITICAL
+                                    </span>
+                                </td>
+
+                                <td>
+                                    154 mm
+                                </td>
+
+                                <td>
+                                    Recorded
+                                </td>
+
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+
+            <!-- HISTORICAL VS CURRENT -->
+
+            <section class="history-comparison-grid">
+
+                <div class="card comparison-card">
+
+                    <div class="history-card-header">
+
+                        <div>
+
+                            <span class="eyebrow">
+                                PATTERN RECOGNITION
+                            </span>
+
+                            <h2>
+                                Historical vs Current
+                            </h2>
+
+                        </div>
+
+                        <span>
+                            AI ANALYSIS
+                        </span>
+
+                    </div>
+
+
+                    <div class="comparison-content">
+
+                        <div class="comparison-column">
+
+                            <span>
+                                HISTORICAL SIGNAL
+                            </span>
+
+                            <strong>
+                                High rainfall
+                            </strong>
+
+                            <small>
+                                Frequently observed before
+                                significant events.
+                            </small>
+
+                        </div>
+
+
+                        <div class="comparison-arrow">
+                            →
+                        </div>
+
+
+                        <div class="comparison-column">
+
+                            <span>
+                                CURRENT SIGNAL
+                            </span>
+
+                            <strong>
+                                Rainfall + saturation
+                            </strong>
+
+                            <small>
+                                Both currently elevated in
+                                monitored zones.
+                            </small>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="card history-action-card">
+
+                    <span class="eyebrow">
+                        PREDICTIVE CONTEXT
+                    </span>
+
+                    <h2>
+                        Use Historical Intelligence
+                    </h2>
+
+                    <p>
+                        Compare historical patterns with current
+                        environmental conditions and open the
+                        prediction engine.
+                    </p>
+
+                    <a
+                        href="predictions.html"
+                        class="primary-action-button">
+
+                        Open Predictions →
+
+                    </a>
+
+                </div>
+
+            </section>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+<script src="../js/navigation.js"></script>
+<script src="../js/app.js"></script>
+<script src="../js/historical.js"></script>
+
+</body>
+</html>

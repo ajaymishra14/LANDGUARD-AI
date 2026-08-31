@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Environmental Monitoring | LANDGUARD AI</title>
+
+    <link rel="stylesheet" href="../css/main.css">
+    <link rel="stylesheet" href="../css/layout.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/pages.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+</head>
+
+<body>
+
+<div class="app-shell">
+
+    <aside class="sidebar" id="sidebar"></aside>
+
+    <main class="main-area">
+
+        <header class="topbar" id="topbar"></header>
+
+        <section class="page-content monitoring-page">
+
+            <!-- HEADER -->
+
+            <div class="page-header">
+
+                <div>
+
+                    <div class="eyebrow">
+                        ENVIRONMENTAL INTELLIGENCE
+                    </div>
+
+                    <h1 class="page-title">
+                        Environmental Monitoring
+                    </h1>
+
+                    <p class="page-description">
+                        Observe environmental conditions and sensor
+                        signals influencing landslide susceptibility.
+                    </p>
+
+                </div>
+
+                <div class="monitoring-live">
+
+                    <span class="status-dot live"></span>
+
+                    LIVE MONITORING
+
+                </div>
+
+            </div>
+
+
+            <!-- LOCATION CONTROL -->
+
+            <section class="card monitoring-selector">
+
+                <div>
+
+                    <span class="eyebrow">
+                        MONITORING REGION
+                    </span>
+
+                    <h2 id="monitorLocation">
+                        East Sikkim
+                    </h2>
+
+                    <span
+                        id="monitorRegion"
+                        class="selector-subtext">
+                        Sikkim • Northeastern Region
+                    </span>
+
+                </div>
+
+
+                <div class="monitor-controls">
+
+                    <label>
+
+                        Location
+
+                        <select id="monitorLocationSelect">
+
+                            <option value="east-sikkim">
+                                East Sikkim
+                            </option>
+
+                            <option value="west-kameng">
+                                West Kameng
+                            </option>
+
+                            <option value="cherrapunji">
+                                Cherrapunji
+                            </option>
+
+                            <option value="aizawl">
+                                Aizawl
+                            </option>
+
+                            <option value="imphal">
+                                Imphal
+                            </option>
+
+                            <option value="kohima">
+                                Kohima
+                            </option>
+
+                        </select>
+
+                    </label>
+
+
+                    <label>
+
+                        Time Window
+
+                        <select id="monitorWindow">
+
+                            <option value="24">
+                                Last 24 hours
+                            </option>
+
+                            <option value="48">
+                                Last 48 hours
+                            </option>
+
+                            <option value="168">
+                                Last 7 days
+                            </option>
+
+                        </select>
+
+                    </label>
+
+                </div>
+
+            </section>
+
+
+            <!-- ENVIRONMENTAL KPI -->
+
+            <section class="environment-kpis">
+
+                <div class="card environment-kpi">
+
+                    <div class="kpi-icon">
+                        R
+                    </div>
+
+                    <span>
+                        RAINFALL
+                    </span>
+
+                    <strong id="rainfallValue">
+                        128 mm
+                    </strong>
+
+                    <small id="rainfallStatus">
+                        Above baseline
+                    </small>
+
+                </div>
+
+
+                <div class="card environment-kpi">
+
+                    <div class="kpi-icon">
+                        S
+                    </div>
+
+                    <span>
+                        SOIL MOISTURE
+                    </span>
+
+                    <strong id="soilValue">
+                        76%
+                    </strong>
+
+                    <small id="soilStatus">
+                        Elevated saturation
+                    </small>
+
+                </div>
+
+
+                <div class="card environment-kpi">
+
+                    <div class="kpi-icon">
+                        T
+                    </div>
+
+                    <span>
+                        TEMPERATURE
+                    </span>
+
+                    <strong id="temperatureValue">
+                        22.4°C
+                    </strong>
+
+                    <small>
+                        Current reading
+                    </small>
+
+                </div>
+
+
+                <div class="card environment-kpi">
+
+                    <div class="kpi-icon">
+                        W
+                    </div>
+
+                    <span>
+                        WIND
+                    </span>
+
+                    <strong id="windValue">
+                        14 km/h
+                    </strong>
+
+                    <small>
+                        Current average
+                    </small>
+
+                </div>
+
+
+                <div class="card environment-kpi">
+
+                    <div class="kpi-icon">
+                        H
+                    </div>
+
+                    <span>
+                        HUMIDITY
+                    </span>
+
+                    <strong id="humidityValue">
+                        84%
+                    </strong>
+
+                    <small>
+                        Atmospheric humidity
+                    </small>
+
+                </div>
+
+            </section>
+
+
+            <!-- PRIMARY MONITORING GRID -->
+
+            <section class="monitoring-main-grid">
+
+                <!-- RAINFALL -->
+
+                <div class="card environmental-chart-card">
+
+                    <div class="monitor-card-header">
+
+                        <div>
+
+                            <span class="eyebrow">
+                                PRECIPITATION
+                            </span>
+
+                            <h2>
+                                Rainfall Intensity
+                            </h2>
+
+                        </div>
+
+                        <span class="chart-unit">
+                            mm / hour
+                        </span>
+
+                    </div>
+
+
+                    <div class="chart-area">
+
+                        <div class="chart-y-axis">
+
+                            <span>40</span>
+                            <span>30</span>
+                            <span>20</span>
+                            <span>10</span>
+                            <span>0</span>
+
+                        </div>
+
+                        <div
+                            class="rain-chart"
+                            id="rainChart">
+
+                            <div class="chart-grid-lines"></div>
+
+                            <div class="rain-bars">
+
+                                <span style="height:18%"></span>
+                                <span style="height:25%"></span>
+                                <span style="height:22%"></span>
+                                <span style="height:31%"></span>
+                                <span style="height:38%"></span>
+                                <span style="height:44%"></span>
+                                <span style="height:52%"></span>
+                                <span style="height:67%"></span>
+                                <span style="height:73%"></span>
+                                <span style="height:91%"></span>
+                                <span style="height:82%"></span>
+                                <span style="height:76%"></span>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="chart-labels">
+
+                        <span>00:00</span>
+                        <span>04:00</span>
+                        <span>08:00</span>
+                        <span>12:00</span>
+                        <span>16:00</span>
+                        <span>NOW</span>
+
+                    </div>
+
+                </div>
+
+
+                <!-- SOIL -->
+
+                <div class="card soil-card">
+
+                    <div class="monitor-card-header">
+
+                        <div>
+
+                            <span class="eyebrow">
+                                SUBSURFACE
+                            </span>
+
+                            <h2>
+                                Soil Moisture
+                            </h2>
+
+                        </div>
+
+                        <span class="sensor-online">
+                            SENSOR ONLINE
+                        </span>
+
+                    </div>
+
+
+                    <div class="soil-visual">
+
+                        <div class="soil-gauge">
+
+                            <div
+                                class="soil-gauge-fill"
+                                style="height:76%">
+                            </div>
+
+                            <div class="soil-gauge-value">
+                                76%
+                            </div>
+
+                        </div>
+
+
+                        <div class="soil-analysis">
+
+                            <strong>
+                                Elevated
+                            </strong>
+
+                            <p>
+                                Soil moisture is approaching
+                                the high-saturation monitoring
+                                threshold.
+                            </p>
+
+                            <div class="threshold">
+
+                                <div class="threshold-line"></div>
+
+                                <div class="threshold-labels">
+
+                                    <span>
+                                        Normal
+                                    </span>
+
+                                    <span>
+                                        Elevated
+                                    </span>
+
+                                    <span>
+                                        Critical
+                                    </span>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- SENSOR NETWORK -->
+
+            <section class="card sensor-network">
+
+                <div class="monitor-card-header">
+
+                    <div>
+
+                        <span class="eyebrow">
+                            SENSOR NETWORK
+                        </span>
+
+                        <h2>
+                            Monitoring Infrastructure
+                        </h2>
+
+                    </div>
+
+                    <span class="network-health">
+                        94% HEALTH
+                    </span>
+
+                </div>
+
+
+                <div class="sensor-grid">
+
+                    <div class="sensor">
+
+                        <div class="sensor-top">
+
+                            <span class="sensor-id">
+                                LG-RF-001
+                            </span>
+
+                            <span class="sensor-state online">
+                                ONLINE
+                            </span>
+
+                        </div>
+
+                        <strong>
+                            Rainfall Sensor
+                        </strong>
+
+                        <span>
+                            East Sikkim • 1.2 km
+                        </span>
+
+                        <div class="sensor-reading">
+                            8.4 mm/h
+                        </div>
+
+                    </div>
+
+
+                    <div class="sensor">
+
+                        <div class="sensor-top">
+
+                            <span class="sensor-id">
+                                LG-SM-014
+                            </span>
+
+                            <span class="sensor-state online">
+                                ONLINE
+                            </span>
+
+                        </div>
+
+                        <strong>
+                            Soil Moisture
+                        </strong>
+
+                        <span>
+                            East Sikkim • 2.7 km
+                        </span>
+
+                        <div class="sensor-reading">
+                            76%
+                        </div>
+
+                    </div>
+
+
+                    <div class="sensor">
+
+                        <div class="sensor-top">
+
+                            <span class="sensor-id">
+                                LG-GN-007
+                            </span>
+
+                            <span class="sensor-state online">
+                                ONLINE
+                            </span>
+
+                        </div>
+
+                        <strong>
+                            Ground Movement
+                        </strong>
+
+                        <span>
+                            East Sikkim • 4.1 km
+                        </span>
+
+                        <div class="sensor-reading">
+                            2.8 mm
+                        </div>
+
+                    </div>
+
+
+                    <div class="sensor">
+
+                        <div class="sensor-top">
+
+                            <span class="sensor-id">
+                                LG-WX-009
+                            </span>
+
+                            <span class="sensor-state warning">
+                                DEGRADED
+                            </span>
+
+                        </div>
+
+                        <strong>
+                            Weather Station
+                        </strong>
+
+                        <span>
+                            East Sikkim • 5.4 km
+                        </span>
+
+                        <div class="sensor-reading">
+                            84%
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- TERRAIN + CONDITIONS -->
+
+            <section class="monitoring-lower-grid">
+
+                <div class="card terrain-card">
+
+                    <div class="monitor-card-header">
+
+                        <div>
+
+                            <span class="eyebrow">
+                                TERRAIN INTELLIGENCE
+                            </span>
+
+                            <h2>
+                                Slope Conditions
+                            </h2>
+
+                        </div>
+
+                        <a
+                            href="risk-map.html"
+                            class="text-link">
+                            View Map →
+                        </a>
+
+                    </div>
+
+
+                    <div class="terrain-stats">
+
+                        <div>
+
+                            <span>
+                                Average slope
+                            </span>
+
+                            <strong>
+                                34°
+                            </strong>
+
+                        </div>
+
+                        <div>
+
+                            <span>
+                                Max slope
+                            </span>
+
+                            <strong>
+                                51°
+                            </strong>
+
+                        </div>
+
+                        <div>
+
+                            <span>
+                                High-risk area
+                            </span>
+
+                            <strong>
+                                18.4 km²
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="slope-profile">
+
+                        <div class="slope-line"></div>
+
+                        <div class="slope-point p1"></div>
+                        <div class="slope-point p2"></div>
+                        <div class="slope-point p3"></div>
+                        <div class="slope-point p4"></div>
+                        <div class="slope-point p5"></div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="card environmental-summary">
+
+                    <div class="monitor-card-header">
+
+                        <div>
+
+                            <span class="eyebrow">
+                                SYSTEM INTERPRETATION
+                            </span>
+
+                            <h2>
+                                Environmental Summary
+                            </h2>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="environment-summary-content">
+
+                        <div class="summary-indicator">
+                            <span></span>
+                            Elevated conditions
+                        </div>
+
+                        <p>
+                            Environmental indicators are currently
+                            elevated. Rainfall accumulation and soil
+                            moisture are the dominant monitored
+                            signals.
+                        </p>
+
+                        <div class="summary-link-row">
+
+                            <a href="predictions.html">
+                                Open Prediction Intelligence →
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+        </section>
+
+    </main>
+
+</div>
+
+
+<script src="../js/navigation.js"></script>
+<script src="../js/app.js"></script>
+<script src="../js/monitoring.js"></script>
+
+</body>
+</html>

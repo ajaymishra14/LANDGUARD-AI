@@ -1,0 +1,46 @@
+document.addEventListener("DOMContentLoaded", () => {
+
+    const kpis = document.querySelectorAll(
+        ".analytics-kpi strong"
+    );
+
+    kpis.forEach((item, index) => {
+
+        item.style.opacity = "0";
+
+        setTimeout(() => {
+
+            item.style.transition =
+                "opacity .5s ease";
+
+            item.style.opacity = "1";
+
+        }, index * 120);
+
+    });
+
+
+    const factors =
+        document.querySelectorAll(
+            ".factor-bar b"
+        );
+
+    factors.forEach((bar, index) => {
+
+        const target =
+            bar.style.width;
+
+        bar.style.width = "0";
+
+        setTimeout(() => {
+
+            bar.style.transition =
+                "width 900ms cubic-bezier(.2,.8,.2,1)";
+
+            bar.style.width = target;
+
+        }, 250 + index * 120);
+
+    });
+
+});

@@ -1,0 +1,155 @@
+const environmentProfiles = {
+
+    "east-sikkim": {
+        rainfall: 142,
+        moisture: 76,
+        temperature: 21,
+        wind: 11
+    },
+
+    "west-kameng": {
+        rainfall: 118,
+        moisture: 71,
+        temperature: 22,
+        wind: 14
+    },
+
+    "cherrapunji": {
+        rainfall: 176,
+        moisture: 74,
+        temperature: 19,
+        wind: 9
+    },
+
+    "aizawl": {
+        rainfall: 96,
+        moisture: 69,
+        temperature: 23,
+        wind: 12
+    },
+
+    "kohima": {
+        rainfall: 87,
+        moisture: 63,
+        temperature: 22,
+        wind: 10
+    }
+
+};
+
+
+function updateEnvironment() {
+
+    const zone =
+        document.getElementById(
+            "environmentZone"
+        ).value;
+
+    const profile =
+        environmentProfiles[zone];
+
+    if (!profile) return;
+
+
+    document.getElementById(
+        "rainfallValue"
+    ).textContent =
+        profile.rainfall;
+
+
+    document.getElementById(
+        "moistureValue"
+    ).textContent =
+        profile.moisture;
+
+
+    document.getElementById(
+        "soilPercentage"
+    ).textContent =
+        `${profile.moisture}%`;
+
+
+    document.getElementById(
+        "moistureGauge"
+    ).style.width =
+        `${profile.moisture}%`;
+
+
+    document.getElementById(
+        "temperatureValue"
+    ).textContent =
+        profile.temperature;
+
+
+    document.getElementById(
+        "windValue"
+    ).textContent =
+        profile.wind;
+
+
+    document.getElementById(
+        "environmentUpdate"
+    ).textContent =
+        "Just now";
+
+}
+
+
+function simulateRefresh() {
+
+    const button =
+        document.getElementById(
+            "refreshEnvironment"
+        );
+
+    button.disabled = true;
+
+    button.textContent =
+        "Refreshing...";
+
+
+    setTimeout(() => {
+
+        updateEnvironment();
+
+        button.disabled = false;
+
+        button.textContent =
+            "↻ Refresh Data";
+
+    }, 700);
+
+}
+
+
+document.addEventListener(
+    "DOMContentLoaded",
+    () => {
+
+        const zone =
+            document.getElementById(
+                "environmentZone"
+            );
+
+        const refresh =
+            document.getElementById(
+                "refreshEnvironment"
+            );
+
+
+        zone?.addEventListener(
+            "change",
+            updateEnvironment
+        );
+
+
+        refresh?.addEventListener(
+            "click",
+            simulateRefresh
+        );
+
+
+        updateEnvironment();
+
+    }
+);

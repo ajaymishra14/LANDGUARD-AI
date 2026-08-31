@@ -1,0 +1,121 @@
+/*
+ * LANDGUARD-AI
+ * Global Backend API Client
+ */
+
+window.LANDGUARD = window.LANDGUARD || {};
+
+const API_BASE =
+    window.LANDGUARD_CONFIG?.api?.baseURL ||
+    "http://localhost:8000/api";
+
+LANDGUARD.API = {
+
+    baseURL: API_BASE,
+
+    timeout:
+        window.LANDGUARD_CONFIG?.api?.timeout || 15000,
+
+    async request(endpoint, options = {}) {
+
+        const controller = new AbortController();
+
+        const timer = setTimeout(
+            () => controller.abort(),
+            this.timeout
+        );
+
+        try {
+
+            const response = await fetch(
+                `${this.baseURL}${endpoint}`,
+                {
+                    ...options,
+                    signal: controller.signal,
+                    headers: {
+                        "Accept": "application/json",
+                        "Content-Type": "application/json",
+                        ...(options.headers || {})
+                    }
+                }
+            );
+
+            if (!response.ok) {
+                throw new Error(
+                    `API ${response.status}: ${response.statusText}`
+                );
+            }
+
+            const result = await response.json();
+
+            /*
+             * Backend endpoints return:
+             *
+             * {
+             *   success: true,
+             *   data: ...
+             * }
+             *
+             * Return data directly so every page
+             * receives the same structure.
+             */
+
+            if (
+                result &&
+                Object.prototype.hasOwnProperty.call(
+                    result,
+                    "data"
+                )
+            ) {
+                return result.data;
+            }
+
+            return result;
+
+        } catch (error) {
+
+            console.error(
+                `LANDGUARD API ERROR [${endpoint}]`,
+                error
+            );
+
+            throw error;
+
+        } finally {
+
+            clearTimeout(timer);
+
+        }
+    },
+
+
+    health() {
+        return this.request("/health");
+    },
+
+
+    regions() {
+        return this.request("/regions");
+    },
+
+
+    predictions() {
+        return this.request("/predictions");
+    },
+
+
+    alerts() {
+        return this.request("/alerts");
+    },
+
+
+    analytics() {
+        return this.request("/analytics");
+    },
+
+
+    snapshot() {
+        return this.request("/snapshot");
+    }
+
+};

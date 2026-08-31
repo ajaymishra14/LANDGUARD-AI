@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Situation Reports | LANDGUARD-AI</title>
+
+    <link rel="stylesheet" href="../css/main.css">
+    <link rel="stylesheet" href="../css/layout.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/pages.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+
+    <style>
+        .report-grid {
+            display:grid;
+            grid-template-columns:1fr 320px;
+            gap:24px;
+        }
+
+        .report-card {
+            padding:24px;
+            border:1px solid rgba(255,255,255,.08);
+            border-radius:18px;
+            background:rgba(255,255,255,.025);
+        }
+
+        .report-header {
+            display:flex;
+            justify-content:space-between;
+            align-items:flex-start;
+            gap:20px;
+            padding-bottom:22px;
+            border-bottom:1px solid rgba(255,255,255,.08);
+        }
+
+        .report-meta {
+            font-size:11px;
+            opacity:.6;
+            line-height:1.7;
+        }
+
+        .report-section {
+            padding:22px 0;
+            border-bottom:1px solid rgba(255,255,255,.06);
+        }
+
+        .report-section:last-child {
+            border-bottom:0;
+        }
+
+        .report-section h3 {
+            margin-bottom:10px;
+        }
+
+        .status-grid {
+            display:grid;
+            grid-template-columns:repeat(3,1fr);
+            gap:12px;
+            margin-top:20px;
+        }
+
+        .status-box {
+            padding:18px;
+            border:1px solid rgba(255,255,255,.07);
+            border-radius:14px;
+        }
+
+        .status-box span {
+            display:block;
+            font-size:9px;
+            text-transform:uppercase;
+            letter-spacing:.08em;
+            opacity:.55;
+        }
+
+        .status-box strong {
+            display:block;
+            margin-top:7px;
+            font-size:24px;
+        }
+
+        .action {
+            padding:14px;
+            margin:10px 0;
+            border-radius:12px;
+            border:1px solid rgba(255,255,255,.07);
+        }
+
+        .action strong {
+            display:block;
+            margin-bottom:5px;
+        }
+
+        .action span {
+            font-size:12px;
+            opacity:.65;
+        }
+
+        .report-controls {
+            display:grid;
+            gap:10px;
+            margin-top:20px;
+        }
+
+        .report-controls button {
+            width:100%;
+            padding:12px;
+            border-radius:10px;
+            border:1px solid rgba(255,255,255,.1);
+            background:rgba(255,255,255,.04);
+            color:inherit;
+            cursor:pointer;
+            font-weight:800;
+        }
+
+        .report-controls button:hover {
+            background:rgba(255,255,255,.08);
+        }
+
+        .severity {
+            display:inline-flex;
+            padding:7px 12px;
+            border-radius:999px;
+            font-size:10px;
+            font-weight:900;
+            letter-spacing:.08em;
+        }
+
+        @media(max-width:900px) {
+            .report-grid {
+                grid-template-columns:1fr;
+            }
+
+            .status-grid {
+                grid-template-columns:1fr;
+            }
+        }
+
+        @media print {
+            #sidebar,
+            #topbar,
+            .report-controls {
+                display:none !important;
+            }
+
+            .page-shell {
+                margin:0 !important;
+                padding:20px !important;
+            }
+
+            .report-card {
+                border:0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+<div class="app-shell">
+
+    <aside class="sidebar" id="sidebar"></aside>
+
+    
+
+    <main class="main-area">
+
+        <header class="topbar" id="topbar"></header>
+
+        
+
+    <section class="page-header">
+        <span class="section-label">OPERATIONS REPORTING</span>
+
+        <h1>Situation Reports</h1>
+
+        <p>
+            Consolidated operational intelligence generated
+            from the LANDGUARD monitoring and prediction systems.
+        </p>
+    </section>
+
+    <section class="report-grid">
+
+        <article class="report-card">
+
+            <div class="report-header">
+
+                <div>
+                    <span class="section-label">
+                        LANDGUARD-AI
+                    </span>
+
+                    <h2>Operational Situation Report</h2>
+                </div>
+
+                <div>
+                    <span
+                        id="severity"
+                        class="severity"
+                    >
+                        CALCULATING
+                    </span>
+                </div>
+
+            </div>
+
+            <div class="report-meta">
+                Report ID:
+                <strong id="reportId">---</strong>
+                <br>
+                Generated:
+                <strong id="generatedAt">---</strong>
+            </div>
+
+            <div class="status-grid">
+
+                <div class="status-box">
+                    <span>Risk Score</span>
+                    <strong id="riskScore">--</strong>
+                </div>
+
+                <div class="status-box">
+                    <span>Active Alerts</span>
+                    <strong id="alertCount">--</strong>
+                </div>
+
+                <div class="status-box">
+                    <span>Sensor Health</span>
+                    <strong id="sensorHealth">--</strong>
+                </div>
+
+            </div>
+
+            <div class="report-section">
+
+                <span class="section-label">
+                    EXECUTIVE SUMMARY
+                </span>
+
+                <h3>Current Situation</h3>
+
+                <p id="summary">
+                    Generating intelligence summary...
+                </p>
+
+            </div>
+
+            <div class="report-section">
+
+                <span class="section-label">
+                    ENVIRONMENTAL CONDITIONS
+                </span>
+
+                <h3>Observed Conditions</h3>
+
+                <p id="environment">
+                    Collecting environmental telemetry...
+                </p>
+
+            </div>
+
+            <div class="report-section">
+
+                <span class="section-label">
+                    PREDICTIVE OUTLOOK
+                </span>
+
+                <h3>Forecast Assessment</h3>
+
+                <p id="forecast">
+                    Reading forecast engine...
+                </p>
+
+            </div>
+
+            <div class="report-section">
+
+                <span class="section-label">
+                    OPERATIONAL RESPONSE
+                </span>
+
+                <h3>Recommended Actions</h3>
+
+                <div id="actions"></div>
+
+            </div>
+
+        </article>
+
+        <aside class="report-card">
+
+            <span class="section-label">
+                REPORT CONTROLS
+            </span>
+
+            <h2>Actions</h2>
+
+            <div class="report-controls">
+
+                <button id="refreshReport">
+                    ↻ Refresh Report
+                </button>
+
+                <button id="printReport">
+                    ⎙ Print Report
+                </button>
+
+                <button id="copyReport">
+                    ⧉ Copy Summary
+                </button>
+
+            </div>
+
+            <div
+                class="report-section"
+                style="margin-top:20px"
+            >
+
+                <span class="section-label">
+                    DATA SOURCES
+                </span>
+
+                <div id="sources"></div>
+
+            </div>
+
+        </aside>
+
+    </section>
+
+</main>
+
+</div>
+
+<script src="../js/core/config.js"></script>
+<script src="../js/core/landguard-data.js"></script>
+<script src="../js/core/intelligence-engine.js"></script>
+<script src="../js/core/app-state.js"></script>
+<script src="../js/core/context-ui.js"></script>
+<script src="../js/core/related-navigation.js"></script>
+<script src="../js/navigation.js"></script>
+
+<script src="../js/sensor-network.js"></script>
+<script src="../js/risk-forecast.js"></script>
+<script src="../js/situation-reports.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,417 @@
+.card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+    backdrop-filter: blur(18px);
+}
+
+.card:hover {
+    border-color: var(--border-strong);
+}
+
+.status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    display: inline-block;
+}
+
+.status-dot.live {
+    background: var(--success);
+    box-shadow: 0 0 12px rgba(34, 197, 94, 0.7);
+}
+
+.text-muted {
+    color: var(--text-muted);
+}
+
+.text-secondary {
+    color: var(--text-secondary);
+}
+
+/* =========================================
+   SYSTEM STATES
+   ========================================= */
+
+.lg-loading {
+    position: relative;
+    overflow: hidden;
+}
+
+.lg-loading::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    transform: translateX(-100%);
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255,255,255,.05),
+        transparent
+    );
+    animation: lgShimmer 1.5s infinite;
+}
+
+@keyframes lgShimmer {
+
+    100% {
+        transform: translateX(100%);
+    }
+
+}
+
+.lg-error {
+    padding: 20px;
+    border: 1px solid rgba(248,113,113,.2);
+    border-radius: 8px;
+    color: #fca5a5;
+    background: rgba(248,113,113,.03);
+}
+
+.lg-empty {
+    padding: 30px;
+    text-align: center;
+    color: var(--text-muted);
+}
+
+.lg-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.lg-status-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #4ade80;
+    box-shadow: 0 0 10px rgba(74,222,128,.4);
+}
+
+
+/* =========================================
+   SYSTEM STATES
+   ========================================= */
+
+.lg-loading {
+    position: relative;
+    overflow: hidden;
+}
+
+.lg-loading::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    transform: translateX(-100%);
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255,255,255,.05),
+        transparent
+    );
+    animation: lgShimmer 1.5s infinite;
+}
+
+@keyframes lgShimmer {
+
+    100% {
+        transform: translateX(100%);
+    }
+
+}
+
+.lg-error {
+    padding: 20px;
+    border: 1px solid rgba(248,113,113,.2);
+    border-radius: 8px;
+    color: #fca5a5;
+    background: rgba(248,113,113,.03);
+}
+
+.lg-empty {
+    padding: 30px;
+    text-align: center;
+    color: var(--text-muted);
+}
+
+.lg-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.lg-status-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #4ade80;
+    box-shadow: 0 0 10px rgba(74,222,128,.4);
+}
+
+
+[data-api-status] {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 6px;
+    font-weight: 800;
+}
+
+[data-api-status].online {
+    color: #4ade80;
+}
+
+[data-api-status].offline {
+    color: #fbbf24;
+}
+
+[data-api-status]::before {
+    content: "";
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: currentColor;
+}
+
+.context-banner {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 12px;
+    margin-bottom: 14px;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    background: rgba(255,255,255,.02);
+}
+
+.context-banner span {
+    font-size: 5px;
+    font-weight: 800;
+    color: var(--text-muted);
+}
+
+.context-banner strong {
+    font-size: 8px;
+}
+
+.context-banner small {
+    color: var(--text-muted);
+    font-size: 6px;
+}
+
+
+/* =========================================
+   LANDGUARD-AI MISSING PAGE SYSTEM
+   ========================================= */
+
+.lg-page-grid {
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fit,
+        minmax(260px, 1fr)
+    );
+    gap: 16px;
+}
+
+.lg-region-card,
+.lg-insight {
+    padding: 18px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: rgba(255,255,255,.025);
+}
+
+.lg-card-top {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    align-items: flex-start;
+}
+
+.lg-eyebrow {
+    display: block;
+    font-size: 8px;
+    font-weight: 800;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 6px;
+}
+
+.lg-region-card h3,
+.lg-insight h3 {
+    margin: 0;
+}
+
+.lg-risk {
+    display: inline-flex;
+    padding: 5px 8px;
+    border-radius: 5px;
+    font-size: 8px;
+    font-weight: 800;
+    text-transform: uppercase;
+}
+
+.lg-risk.critical,
+.lg-risk.high {
+    border: 1px solid rgba(255,255,255,.15);
+}
+
+.lg-risk.medium {
+    border: 1px solid var(--border);
+}
+
+.lg-risk.low {
+    border: 1px solid var(--border);
+}
+
+.lg-metrics {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-top: 18px;
+}
+
+.lg-metrics div {
+    padding: 10px;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+}
+
+.lg-metrics span,
+.lg-insight span {
+    display: block;
+    font-size: 7px;
+    color: var(--text-muted);
+    margin-bottom: 5px;
+}
+
+.lg-metrics strong {
+    font-size: 11px;
+}
+
+.lg-actions {
+    display: flex;
+    gap: 8px;
+    margin-top: 16px;
+    flex-wrap: wrap;
+}
+
+.lg-button {
+    cursor: pointer;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 9px 12px;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    font-size: 8px;
+    font-weight: 800;
+}
+
+.lg-button.secondary {
+    opacity: .75;
+}
+
+.lg-insight-grid {
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fit,
+        minmax(180px, 1fr)
+    );
+    gap: 12px;
+    margin-top: 16px;
+}
+
+.lg-insight strong {
+    font-size: 15px;
+}
+
+.lg-section {
+    margin-bottom: 24px;
+}
+
+.lg-context {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    padding: 12px 14px;
+    margin-bottom: 18px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+}
+
+.lg-context-label {
+    font-size: 7px;
+    font-weight: 800;
+    letter-spacing: .1em;
+    color: var(--text-muted);
+}
+
+.lg-empty {
+    padding: 30px;
+    text-align: center;
+    border: 1px dashed var(--border);
+    border-radius: 10px;
+    color: var(--text-muted);
+}
+
+@media (max-width: 700px) {
+
+    .lg-metrics {
+        grid-template-columns: 1fr;
+    }
+
+    .lg-card-top {
+        flex-direction: column;
+    }
+
+}
+
+/* =========================================================
+   GLOBAL PAGE BACK BUTTON
+   ========================================================= */
+
+.back-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    margin-right: 18px;
+    padding: 8px 12px;
+    border: 1px solid rgba(255,255,255,.09);
+    border-radius: 8px;
+    background: rgba(255,255,255,.025);
+    color: inherit;
+    font: inherit;
+    font-size: 12px;
+    cursor: pointer;
+    transition:
+        background .2s ease,
+        border-color .2s ease,
+        transform .2s ease;
+}
+
+.back-button:hover {
+    background: rgba(255,255,255,.06);
+    border-color: rgba(255,255,255,.16);
+    transform: translateX(-2px);
+}
+
+.back-button:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+}
+
+@media (max-width: 700px) {
+    .back-button span {
+        display: none;
+    }
+
+    .back-button {
+        margin-right: 10px;
+        padding: 8px 10px;
+    }
+}
+

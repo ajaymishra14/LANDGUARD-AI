@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Satellite Intelligence | LANDGUARD-AI</title>
+
+    <link rel="stylesheet" href="../css/main.css">
+    <link rel="stylesheet" href="../css/layout.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/pages.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+
+    <style>
+        .sat-grid {
+            display: grid;
+            grid-template-columns: 1.15fr .85fr;
+            gap: 24px;
+        }
+
+        .sat-card {
+            padding: 26px;
+            border: 1px solid rgba(255,255,255,.08);
+            border-radius: 18px;
+            background: rgba(255,255,255,.025);
+        }
+
+        .sat-controls {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-top: 22px;
+        }
+
+        .sat-field {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .sat-field label {
+            font-size: 11px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: .07em;
+        }
+
+        .sat-field select {
+            padding: 12px;
+            border-radius: 9px;
+            border: 1px solid rgba(255,255,255,.1);
+            background: rgba(255,255,255,.04);
+            color: inherit;
+        }
+
+        .sat-map {
+            min-height: 390px;
+            margin-top: 24px;
+            border-radius: 16px;
+            border: 1px solid rgba(255,255,255,.08);
+            background:
+                linear-gradient(
+                    135deg,
+                    rgba(255,255,255,.04),
+                    rgba(255,255,255,.015)
+                );
+            position: relative;
+            overflow: hidden;
+        }
+
+        .sat-map::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px);
+            background-size: 42px 42px;
+        }
+
+        .sat-orbit {
+            position: absolute;
+            width: 360px;
+            height: 150px;
+            border: 1px solid rgba(255,255,255,.18);
+            border-radius: 50%;
+            transform: rotate(-18deg);
+            left: 20%;
+            top: 30%;
+        }
+
+        .sat-point {
+            position: absolute;
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: currentColor;
+            box-shadow: 0 0 22px currentColor;
+        }
+
+        .point-a {
+            left: 28%;
+            top: 44%;
+        }
+
+        .point-b {
+            left: 52%;
+            top: 58%;
+        }
+
+        .point-c {
+            left: 69%;
+            top: 35%;
+        }
+
+        .scan-line {
+            position: absolute;
+            left: 0;
+            right: 0;
+            top: 52%;
+            border-top: 1px dashed rgba(255,255,255,.25);
+        }
+
+        .map-label {
+            position: absolute;
+            left: 22px;
+            bottom: 20px;
+            z-index: 2;
+            font-size: 11px;
+            letter-spacing: .08em;
+            font-weight: 800;
+        }
+
+        .score {
+            font-size: 58px;
+            font-weight: 900;
+            margin: 16px 0 8px;
+        }
+
+        .status {
+            display: inline-flex;
+            padding: 7px 12px;
+            border-radius: 999px;
+            font-size: 10px;
+            font-weight: 900;
+            letter-spacing: .08em;
+        }
+
+        .stable {
+            background: rgba(52,211,153,.12);
+        }
+
+        .watch {
+            background: rgba(251,191,36,.12);
+        }
+
+        .high {
+            background: rgba(248,113,113,.14);
+        }
+
+        .metrics {
+            margin-top: 22px;
+        }
+
+        .metric {
+            display: flex;
+            justify-content: space-between;
+            gap: 20px;
+            padding: 14px 0;
+            border-bottom: 1px solid rgba(255,255,255,.06);
+        }
+
+        .metric:last-child {
+            border-bottom: 0;
+        }
+
+        .metric span {
+            opacity: .7;
+        }
+
+        .analysis-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+            margin-top: 24px;
+        }
+
+        .analysis-item {
+            padding: 20px;
+            border: 1px solid rgba(255,255,255,.07);
+            border-radius: 14px;
+        }
+
+        .analysis-item strong {
+            display: block;
+            font-size: 25px;
+            margin-top: 8px;
+        }
+
+        .analysis-item span {
+            font-size: 11px;
+            opacity: .65;
+            text-transform: uppercase;
+            letter-spacing: .05em;
+        }
+
+        .change-list {
+            margin-top: 22px;
+        }
+
+        .change {
+            padding: 16px;
+            margin-bottom: 10px;
+            border-radius: 12px;
+            border: 1px solid rgba(255,255,255,.07);
+        }
+
+        .change strong {
+            display: block;
+            margin-bottom: 6px;
+        }
+
+        .change span {
+            font-size: 12px;
+            opacity: .7;
+        }
+
+        @media (max-width: 950px) {
+            .sat-grid,
+            .analysis-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .sat-controls {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+<div class="app-shell">
+
+    <aside class="sidebar" id="sidebar"></aside>
+
+    
+
+    <main class="main-area">
+
+        <header class="topbar" id="topbar"></header>
+
+        
+
+    <section class="page-header">
+        <span class="section-label">EARTH OBSERVATION</span>
+
+        <h1>Satellite Intelligence</h1>
+
+        <p>
+            Analyze satellite-derived environmental indicators,
+            detect surface changes and correlate observations with
+            LANDGUARD landslide intelligence.
+        </p>
+    </section>
+
+    <section class="sat-grid">
+
+        <article class="sat-card">
+
+            <span class="section-label">OBSERVATION CONSOLE</span>
+
+            <h2>Satellite Analysis</h2>
+
+            <div class="sat-controls">
+
+                <div class="sat-field">
+                    <label for="regionSelect">Region</label>
+
+                    <select id="regionSelect">
+                        <option value="arunachal">Arunachal Pradesh</option>
+                        <option value="assam">Assam</option>
+                        <option value="manipur">Manipur</option>
+                        <option value="meghalaya">Meghalaya</option>
+                        <option value="mizoram">Mizoram</option>
+                        <option value="nagaland">Nagaland</option>
+                        <option value="tripura">Tripura</option>
+                        <option value="sikkim">Sikkim</option>
+                    </select>
+                </div>
+
+                <div class="sat-field">
+                    <label for="analysisType">Analysis</label>
+
+                    <select id="analysisType">
+                        <option value="change">Surface Change</option>
+                        <option value="vegetation">Vegetation Change</option>
+                        <option value="moisture">Moisture Indicator</option>
+                        <option value="terrain">Terrain Disturbance</option>
+                    </select>
+                </div>
+
+            </div>
+
+            <div class="sat-map">
+
+                <div class="sat-orbit"></div>
+                <div class="scan-line"></div>
+
+                <div class="sat-point point-a"></div>
+                <div class="sat-point point-b"></div>
+                <div class="sat-point point-c"></div>
+
+                <div class="map-label">
+                    SATELLITE OBSERVATION GRID
+                </div>
+
+            </div>
+
+        </article>
+
+
+        <article class="sat-card">
+
+            <span class="section-label">
+                LANDSLIDE INDICATOR
+            </span>
+
+            <div class="score" id="satelliteScore">
+                0
+            </div>
+
+            <span class="status watch" id="satelliteStatus">
+                ANALYZING
+            </span>
+
+            <div class="metrics">
+
+                <div class="metric">
+                    <span>Surface change</span>
+                    <strong id="surfaceChange">—</strong>
+                </div>
+
+                <div class="metric">
+                    <span>Vegetation signal</span>
+                    <strong id="vegetationSignal">—</strong>
+                </div>
+
+                <div class="metric">
+                    <span>Moisture indicator</span>
+                    <strong id="moistureSignal">—</strong>
+                </div>
+
+                <div class="metric">
+                    <span>Terrain disturbance</span>
+                    <strong id="terrainSignal">—</strong>
+                </div>
+
+            </div>
+
+        </article>
+
+    </section>
+
+
+    <section class="analysis-grid">
+
+        <div class="analysis-item">
+            <span>Change Detection</span>
+            <strong id="changeDetection">—</strong>
+        </div>
+
+        <div class="analysis-item">
+            <span>Observation Confidence</span>
+            <strong id="confidence">—</strong>
+        </div>
+
+        <div class="analysis-item">
+            <span>Risk Correlation</span>
+            <strong id="riskCorrelation">—</strong>
+        </div>
+
+        <div class="analysis-item">
+            <span>Priority Zones</span>
+            <strong id="priorityZones">—</strong>
+        </div>
+
+    </section>
+
+
+    <section class="sat-grid" style="margin-top:24px">
+
+        <article class="sat-card">
+
+            <span class="section-label">
+                DETECTED CHANGES
+            </span>
+
+            <h2>Change Intelligence</h2>
+
+            <div class="change-list" id="changeList"></div>
+
+        </article>
+
+
+        <article class="sat-card">
+
+            <span class="section-label">
+                INTELLIGENCE LINK
+            </span>
+
+            <h2>LANDGUARD Correlation</h2>
+
+            <p id="correlationText">
+                Initializing correlation with environmental,
+                terrain and risk intelligence.
+            </p>
+
+            <div class="metrics">
+
+                <div class="metric">
+                    <span>Risk engine</span>
+                    <strong>CONNECTED</strong>
+                </div>
+
+                <div class="metric">
+                    <span>Environmental data</span>
+                    <strong>CONNECTED</strong>
+                </div>
+
+                <div class="metric">
+                    <span>Terrain intelligence</span>
+                    <strong>CONNECTED</strong>
+                </div>
+
+                <div class="metric">
+                    <span>Observation engine</span>
+                    <strong id="engineStatus">ACTIVE</strong>
+                </div>
+
+            </div>
+
+        </article>
+
+    </section>
+
+</main>
+
+</div>
+
+
+<script src="../js/core/config.js"></script>
+<script src="../js/core/landguard-data.js"></script>
+<script src="../js/core/intelligence-engine.js"></script>
+<script src="../js/core/app-state.js"></script>
+<script src="../js/core/context-ui.js"></script>
+<script src="../js/core/related-navigation.js"></script>
+<script src="../js/navigation.js"></script>
+
+<script src="../js/satellite-intelligence.js"></script>
+
+</body>
+</html>

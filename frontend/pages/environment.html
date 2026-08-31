@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Environmental Monitoring | LANDGUARD AI</title>
+
+    <link rel="stylesheet" href="../css/main.css">
+    <link rel="stylesheet" href="../css/layout.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/pages.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+</head>
+
+<body>
+
+<div class="app-shell">
+
+    <aside class="sidebar" id="sidebar"></aside>
+
+    <main class="main-area">
+
+        <header class="topbar" id="topbar"></header>
+
+        <section class="page-content environment-page">
+
+            <!-- HEADER -->
+
+            <div class="page-header">
+
+                <div>
+
+                    <div class="eyebrow">
+                        ENVIRONMENTAL INTELLIGENCE
+                    </div>
+
+                    <h1 class="page-title">
+                        Environmental Monitoring
+                    </h1>
+
+                    <p class="page-description">
+                        Monitor atmospheric and ground conditions
+                        influencing landslide susceptibility across
+                        monitored zones.
+                    </p>
+
+                </div>
+
+                <div class="environment-live-status">
+
+                    <span class="status-dot live"></span>
+
+                    LIVE DATA STREAM
+
+                </div>
+
+            </div>
+
+
+            <!-- LOCATION / DATA CONTROL -->
+
+            <section class="card environment-controls">
+
+                <div class="environment-control-group">
+
+                    <label>
+
+                        Monitoring Zone
+
+                        <select id="environmentZone">
+
+                            <option value="east-sikkim">
+                                East Sikkim
+                            </option>
+
+                            <option value="west-kameng">
+                                West Kameng
+                            </option>
+
+                            <option value="cherrapunji">
+                                Cherrapunji
+                            </option>
+
+                            <option value="aizawl">
+                                Aizawl
+                            </option>
+
+                            <option value="kohima">
+                                Kohima
+                            </option>
+
+                        </select>
+
+                    </label>
+
+
+                    <div class="data-refresh">
+
+                        <span>
+                            LAST UPDATE
+                        </span>
+
+                        <strong id="environmentUpdate">
+                            Just now
+                        </strong>
+
+                    </div>
+
+
+                    <button
+                        id="refreshEnvironment"
+                        class="secondary-action-button">
+
+                        ↻ Refresh Data
+
+                    </button>
+
+                </div>
+
+            </section>
+
+
+            <!-- PRIMARY METRICS -->
+
+            <section class="environment-metrics">
+
+                <div class="card environment-metric">
+
+                    <div class="metric-top">
+
+                        <span>
+                            RAINFALL
+                        </span>
+
+                        <b class="metric-state high">
+                            HIGH
+                        </b>
+
+                    </div>
+
+                    <strong id="rainfallValue">
+                        142
+                    </strong>
+
+                    <small>
+                        mm / recent period
+                    </small>
+
+                    <div class="metric-spark">
+
+                        <span style="height:30%"></span>
+                        <span style="height:40%"></span>
+                        <span style="height:35%"></span>
+                        <span style="height:55%"></span>
+                        <span style="height:63%"></span>
+                        <span style="height:76%"></span>
+                        <span style="height:90%"></span>
+
+                    </div>
+
+                </div>
+
+
+                <div class="card environment-metric">
+
+                    <div class="metric-top">
+
+                        <span>
+                            SOIL MOISTURE
+                        </span>
+
+                        <b class="metric-state elevated">
+                            ELEVATED
+                        </b>
+
+                    </div>
+
+                    <strong id="moistureValue">
+                        76
+                    </strong>
+
+                    <small>
+                        % volumetric estimate
+                    </small>
+
+                    <div class="metric-gauge">
+
+                        <span
+                            id="moistureGauge"
+                            style="width:76%">
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <div class="card environment-metric">
+
+                    <div class="metric-top">
+
+                        <span>
+                            TEMPERATURE
+                        </span>
+
+                        <b class="metric-state normal">
+                            NORMAL
+                        </b>
+
+                    </div>
+
+                    <strong id="temperatureValue">
+                        21
+                    </strong>
+
+                    <small>
+                        °C current estimate
+                    </small>
+
+                    <div class="metric-spark">
+
+                        <span style="height:48%"></span>
+                        <span style="height:52%"></span>
+                        <span style="height:45%"></span>
+                        <span style="height:59%"></span>
+                        <span style="height:54%"></span>
+                        <span style="height:62%"></span>
+                        <span style="height:57%"></span>
+
+                    </div>
+
+                </div>
+
+
+                <div class="card environment-metric">
+
+                    <div class="metric-top">
+
+                        <span>
+                            WIND
+                        </span>
+
+                        <b class="metric-state normal">
+                            STABLE
+                        </b>
+
+                    </div>
+
+                    <strong id="windValue">
+                        11
+                    </strong>
+
+                    <small>
+                        km/h current speed
+                    </small>
+
+                    <div class="wind-direction">
+                        NE
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- ENVIRONMENTAL INTELLIGENCE -->
+
+            <section class="environment-main-grid">
+
+                <!-- RAINFALL ANALYSIS -->
+
+                <div class="card environmental-chart-card">
+
+                    <div class="environment-card-header">
+
+                        <div>
+
+                            <span class="eyebrow">
+                                PRECIPITATION ANALYSIS
+                            </span>
+
+                            <h2>
+                                Rainfall Pattern
+                            </h2>
+
+                        </div>
+
+                        <span class="chart-period">
+                            24 HOURS
+                        </span>
+
+                    </div>
+
+
+                    <div class="rainfall-chart">
+
+                        <div class="chart-y-axis">
+
+                            <span>160</span>
+                            <span>120</span>
+                            <span>80</span>
+                            <span>40</span>
+                            <span>0</span>
+
+                        </div>
+
+                        <div class="rain-bars">
+
+                            <div>
+                                <span style="height:18%"></span>
+                                <small>00</small>
+                            </div>
+
+                            <div>
+                                <span style="height:25%"></span>
+                                <small>04</small>
+                            </div>
+
+                            <div>
+                                <span style="height:34%"></span>
+                                <small>08</small>
+                            </div>
+
+                            <div>
+                                <span style="height:42%"></span>
+                                <small>12</small>
+                            </div>
+
+                            <div>
+                                <span style="height:60%"></span>
+                                <small>16</small>
+                            </div>
+
+                            <div>
+                                <span style="height:79%"></span>
+                                <small>20</small>
+                            </div>
+
+                            <div>
+                                <span style="height:92%"></span>
+                                <small>24</small>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="chart-insight">
+
+                        <span class="insight-dot"></span>
+
+                        Rainfall intensity is increasing
+                        relative to the previous monitoring cycle.
+
+                    </div>
+
+                </div>
+
+
+                <!-- SOIL CONDITION -->
+
+                <div class="card soil-condition-card">
+
+                    <div class="environment-card-header">
+
+                        <div>
+
+                            <span class="eyebrow">
+                                GROUND CONDITION
+                            </span>
+
+                            <h2>
+                                Soil Saturation
+                            </h2>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="soil-visual">
+
+                        <div class="soil-ring">
+
+                            <div>
+
+                                <strong id="soilPercentage">
+                                    76%
+                                </strong>
+
+                                <span>
+                                    saturation
+                                </span>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="soil-scale">
+
+                        <div>
+                            <span>DRY</span>
+                            <b>0–30%</b>
+                        </div>
+
+                        <div>
+                            <span>NORMAL</span>
+                            <b>30–60%</b>
+                        </div>
+
+                        <div>
+                            <span>HIGH</span>
+                            <b>60–80%</b>
+                        </div>
+
+                        <div>
+                            <span>CRITICAL</span>
+                            <b>80–100%</b>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- WEATHER FORECAST -->
+
+            <section class="card forecast-section">
+
+                <div class="environment-card-header">
+
+                    <div>
+
+                        <span class="eyebrow">
+                            FORECAST INTELLIGENCE
+                        </span>
+
+                        <h2>
+                            Environmental Outlook
+                        </h2>
+
+                    </div>
+
+                    <span class="forecast-confidence">
+                        DATA CONFIDENCE 89%
+                    </span>
+
+                </div>
+
+
+                <div class="forecast-grid">
+
+                    <div class="forecast-item">
+
+                        <span>
+                            +06H
+                        </span>
+
+                        <strong>
+                            22°
+                        </strong>
+
+                        <b>
+                            RAIN
+                        </b>
+
+                        <small>
+                            71%
+                        </small>
+
+                    </div>
+
+
+                    <div class="forecast-item">
+
+                        <span>
+                            +12H
+                        </span>
+
+                        <strong>
+                            21°
+                        </strong>
+
+                        <b>
+                            RAIN
+                        </b>
+
+                        <small>
+                            78%
+                        </small>
+
+                    </div>
+
+
+                    <div class="forecast-item">
+
+                        <span>
+                            +18H
+                        </span>
+
+                        <strong>
+                            20°
+                        </strong>
+
+                        <b>
+                            HEAVY
+                        </b>
+
+                        <small>
+                            84%
+                        </small>
+
+                    </div>
+
+
+                    <div class="forecast-item">
+
+                        <span>
+                            +24H
+                        </span>
+
+                        <strong>
+                            20°
+                        </strong>
+
+                        <b>
+                            HEAVY
+                        </b>
+
+                        <small>
+                            81%
+                        </small>
+
+                    </div>
+
+
+                    <div class="forecast-item">
+
+                        <span>
+                            +48H
+                        </span>
+
+                        <strong>
+                            19°
+                        </strong>
+
+                        <b>
+                            CLOUD
+                        </b>
+
+                        <small>
+                            63%
+                        </small>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- ANOMALY DETECTION -->
+
+            <section class="environment-bottom-grid">
+
+                <div class="card anomaly-panel">
+
+                    <div class="environment-card-header">
+
+                        <div>
+
+                            <span class="eyebrow">
+                                ANOMALY DETECTION
+                            </span>
+
+                            <h2>
+                                Environmental Signals
+                            </h2>
+
+                        </div>
+
+                        <span class="anomaly-count">
+                            03 DETECTED
+                        </span>
+
+                    </div>
+
+
+                    <div class="anomaly-list">
+
+                        <div class="anomaly-item">
+
+                            <div class="anomaly-icon">
+                                R
+                            </div>
+
+                            <div>
+
+                                <strong>
+                                    Rainfall anomaly
+                                </strong>
+
+                                <small>
+                                    34% above historical baseline
+                                </small>
+
+                            </div>
+
+                            <b>
+                                HIGH
+                            </b>
+
+                        </div>
+
+
+                        <div class="anomaly-item">
+
+                            <div class="anomaly-icon">
+                                S
+                            </div>
+
+                            <div>
+
+                                <strong>
+                                    Soil saturation anomaly
+                                </strong>
+
+                                <small>
+                                    Persistent elevated moisture
+                                </small>
+
+                            </div>
+
+                            <b>
+                                HIGH
+                            </b>
+
+                        </div>
+
+
+                        <div class="anomaly-item">
+
+                            <div class="anomaly-icon">
+                                T
+                            </div>
+
+                            <div>
+
+                                <strong>
+                                    Terrain response
+                                </strong>
+
+                                <small>
+                                    Ground movement above baseline
+                                </small>
+
+                            </div>
+
+                            <b>
+                                WATCH
+                            </b>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- DATA SOURCES -->
+
+                <div class="card data-source-panel">
+
+                    <div class="environment-card-header">
+
+                        <div>
+
+                            <span class="eyebrow">
+                                DATA INTEGRITY
+                            </span>
+
+                            <h2>
+                                Input Sources
+                            </h2>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="source-list">
+
+                        <div class="source-row">
+
+                            <span class="source-status online"></span>
+
+                            <div>
+                                <strong>
+                                    Weather Data
+                                </strong>
+                                <small>
+                                    Live environmental feed
+                                </small>
+                            </div>
+
+                            <b>
+                                ONLINE
+                            </b>
+
+                        </div>
+
+
+                        <div class="source-row">
+
+                            <span class="source-status online"></span>
+
+                            <div>
+                                <strong>
+                                    Soil Sensors
+                                </strong>
+                                <small>
+                                    Ground moisture telemetry
+                                </small>
+                            </div>
+
+                            <b>
+                                ONLINE
+                            </b>
+
+                        </div>
+
+
+                        <div class="source-row">
+
+                            <span class="source-status online"></span>
+
+                            <div>
+                                <strong>
+                                    Satellite Layer
+                                </strong>
+                                <small>
+                                    Terrain observation layer
+                                </small>
+                            </div>
+
+                            <b>
+                                ONLINE
+                            </b>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- PREDICTION LINK -->
+
+            <section class="card environment-action">
+
+                <div>
+
+                    <span class="eyebrow">
+                        INTELLIGENCE PIPELINE
+                    </span>
+
+                    <h2>
+                        Send environmental state to prediction engine
+                    </h2>
+
+                    <p>
+                        Current environmental observations become
+                        predictive inputs for the landslide risk model.
+                    </p>
+
+                </div>
+
+                <a
+                    href="predictions.html"
+                    class="primary-action-button">
+
+                    Open Prediction Engine →
+
+                </a>
+
+            </section>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+<script src="../js/navigation.js"></script>
+<script src="../js/app.js"></script>
+<script src="../js/environment.js"></script>
+
+</body>
+</html>
