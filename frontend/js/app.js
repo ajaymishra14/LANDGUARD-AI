@@ -5,6 +5,11 @@
 
 document.addEventListener("DOMContentLoaded", () => {
 
+    if (typeof LANDGUARD === "undefined") {
+        console.error("LANDGUARD core failed to initialize.");
+        return;
+    }
+
     console.log(
         "LANDGUARD AI Command Center initialized."
     );
