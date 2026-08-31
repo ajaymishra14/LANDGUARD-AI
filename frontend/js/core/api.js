@@ -9,7 +9,7 @@ LANDGUARD.API = {
 
     baseURL:
         window.LANDGUARD_CONFIG?.api?.baseURL ||
-        "http://localhost:8000/api",
+        "https://landguard-ai-gutl.onrender.com/api",
 
     timeout:
         window.LANDGUARD_CONFIG?.api?.timeout ||
