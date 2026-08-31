@@ -28,7 +28,12 @@ window.LANDGUARD_CONFIG = {
 
         baseURL:
             window.LANDGUARD_API_URL ||
-            "http://localhost:8000/api",
+            (
+                window.location.hostname === "localhost" ||
+                window.location.hostname === "127.0.0.1"
+                    ? "http://localhost:8000/api"
+                    : "https://landguard-ai-gutl.onrender.com/api"
+            ),
 
         timeout: 15000
     },
