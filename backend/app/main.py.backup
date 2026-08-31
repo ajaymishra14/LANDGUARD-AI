@@ -1,0 +1,85 @@
+from datetime import datetime, timezone
+
+from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
+
+from app.data.landguard_data import (
+    get_regions,
+    get_predictions,
+    get_alerts,
+    get_analytics,
+    get_system_snapshot,
+)
+
+app = FastAPI(
+    title="LANDGUARD-AI API",
+    version="1.0.0",
+    description="AI-powered landslide prediction and early warning platform",
+)
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
+
+@app.get("/api")
+async def api_root():
+    return {
+        "service": "LANDGUARD-AI",
+        "status": "online",
+        "version": "1.0.0",
+    }
+
+
+@app.get("/api/health")
+async def health():
+    return {
+        "status": "online",
+        "service": "LANDGUARD-AI",
+        "version": "1.0.0",
+        "timestamp": datetime.now(timezone.utc).isoformat(),
+    }
+
+
+@app.get("/api/regions")
+async def regions():
+    return {
+        "success": True,
+        "data": get_regions(),
+    }
+
+
+@app.get("/api/predictions")
+async def predictions():
+    return {
+        "success": True,
+        "data": get_predictions(),
+    }
+
+
+@app.get("/api/alerts")
+async def alerts():
+    return {
+        "success": True,
+        "data": get_alerts(),
+    }
+
+
+@app.get("/api/analytics")
+async def analytics():
+    return {
+        "success": True,
+        "data": get_analytics(),
+    }
+
+
+@app.get("/api/snapshot")
+async def snapshot():
+    return {
+        "success": True,
+        "data": get_system_snapshot(),
+    }
